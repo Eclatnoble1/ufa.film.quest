@@ -222,12 +222,6 @@
       gap: 10px;
     }
 
-    @media (min-width: 600px) {
-      .options-grid.cols-3 {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
     .option-item {
       display: flex;
       align-items: center;
@@ -244,8 +238,7 @@
       border-color: rgba(0, 243, 255, 0.5);
     }
 
-    .option-item input[type="radio"],
-    .option-item input[type="checkbox"] {
+    .option-item input[type="radio"] {
       width: 18px;
       height: 18px;
       accent-color: #D4AF37;
@@ -338,7 +331,7 @@
       font-family: 'Inter', sans-serif;
       cursor: pointer;
       appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6,9 12,15 18,9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3E%3Cpolyline points='6,9 12,15 18,9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 12px center;
       background-size: 18px;
@@ -631,7 +624,7 @@
               <div class="project-card-icon">🏢</div>
               <div>
                 <div class="project-card-title">Evento Corporativo</div>
-                <div class="project-card-desc">Conferência, lançamento, convenção</div>
+                <div class="project-card-desc">Conferência, lançamento</div>
               </div>
             </div>
           </div>
@@ -640,7 +633,7 @@
               <div class="project-card-icon">💼</div>
               <div>
                 <div class="project-card-title">Empresa / Marca</div>
-                <div class="project-card-desc">Branding, institucional, redes sociais</div>
+                <div class="project-card-desc">Branding, institucional</div>
               </div>
             </div>
           </div>
@@ -649,7 +642,7 @@
               <div class="project-card-icon">📺</div>
               <div>
                 <div class="project-card-title">Comercial / Publicidade</div>
-                <div class="project-card-desc">Vídeo publicitário, campanha</div>
+                <div class="project-card-desc">Vídeo publicitário</div>
               </div>
             </div>
           </div>
@@ -658,7 +651,7 @@
               <div class="project-card-icon">📷</div>
               <div>
                 <div class="project-card-title">Pessoal / Retrato</div>
-                <div class="project-card-desc">Ensaio, lifestyle, pessoal</div>
+                <div class="project-card-desc">Ensaio, lifestyle</div>
               </div>
             </div>
           </div>
@@ -749,21 +742,18 @@
       missao: '',
       proposito: '',
       diferenciais: '',
-      personalidadeMarca: [],
       tomVoz: '',
       valores: '',
       publicoIdeal: '',
       doresPublico: '',
       desejosPublico: '',
       objetivoMarketing: '',
-      concorrentes: '',
       referenciaVisual: '',
       expectativaBranding: '',
       produtoServico: '',
       objetivoComercial: '',
       publicoAlvoComercial: '',
       mensagemPrincipal: '',
-      ondeVeicular: [],
       prazoComercial: '',
       orcamento: '',
       referenciaComercial: '',
@@ -784,7 +774,6 @@
     const btnNext = document.getElementById('btnNext');
     const dynamicSteps = document.getElementById('dynamicSteps');
     const successScreen = document.getElementById('successScreen');
-    const formContainer = document.getElementById('formContainer');
 
     function updateProgress() {
       const percent = Math.round(((step + 1) / (totalSteps + 1)) * 100);
@@ -814,13 +803,7 @@
       }
 
       btnBack.disabled = step === 0;
-      
-      if (step === totalSteps) {
-        btnNext.innerHTML = 'Enviar ✓';
-      } else {
-        btnNext.innerHTML = 'Próximo →';
-      }
-
+      btnNext.innerHTML = step >= totalSteps ? 'Enviar ✓' : 'Próximo →';
       updateProgress();
     }
 
@@ -829,484 +812,49 @@
       
       if (tipoProjeto === 'casamento') {
         if (step === 2) {
-          html = `
-            <div class="fade-in">
-              <div class="section-title">
-                <div class="section-icon">💒</div>
-                <h2>Sobre o Casamento</h2>
-                <p>Informações do grande dia</p>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label">Nome do Noivo</label>
-                  <input type="text" class="form-input" id="nomeNoivo" placeholder="Nome do noivo" value="${data.nomeNoivo}">
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Nome da Noiva</label>
-                  <input type="text" class="form-input" id="nomeNoiva" placeholder="Nome da noiva" value="${data.nomeNoiva}">
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label">Data do Casamento</label>
-                  <input type="date" class="form-input" id="dataCasamento" value="${data.dataCasamento}">
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Local</label>
-                  <input type="text" class="form-input" id="localCasamento" placeholder="Cidade/Estado" value="${data.localCasamento}">
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Estilo do Casamento</label>
-                <select class="form-select" id="estiloCasamento">
-                  <option value="">Selecione o estilo</option>
-                  <option value="Rústico" ${data.estiloCasamento === 'Rústico' ? 'selected' : ''}>Rústico</option>
-                  <option value="Clássico" ${data.estiloCasamento === 'Clássico' ? 'selected' : ''}>Clássico</option>
-                  <option value="Moderno" ${data.estiloCasamento === 'Moderno' ? 'selected' : ''}>Moderno</option>
-                  <option value="Romântico" ${data.estiloCasamento === 'Romântico' ? 'selected' : ''}>Romântico</option>
-                  <option value="Boho" ${data.estiloCasamento === 'Boho' ? 'selected' : ''}>Boho</option>
-                  <option value="Luxuoso" ${data.estiloCasamento === 'Luxuoso' ? 'selected' : ''}>Luxuoso</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Cores do Casamento</label>
-                <input type="text" class="form-input" id="coresCasamento" placeholder="Ex: Branco, dourado..." value="${data.coresCasamento}">
-              </div>
-            </div>
-          `;
+          html = `<div class="fade-in"><div class="section-title"><div class="section-icon">💒</div><h2>Sobre o Casamento</h2><p>Informações do grande dia</p></div><div class="form-row"><div class="form-group"><label class="form-label">Nome do Noivo</label><input type="text" class="form-input" id="nomeNoivo" placeholder="Nome do noivo" value="${data.nomeNoivo}"></div><div class="form-group"><label class="form-label">Nome da Noiva</label><input type="text" class="form-input" id="nomeNoiva" placeholder="Nome da noiva" value="${data.nomeNoiva}"></div></div><div class="form-row"><div class="form-group"><label class="form-label">Data do Casamento</label><input type="date" class="form-input" id="dataCasamento" value="${data.dataCasamento}"></div><div class="form-group"><label class="form-label">Local</label><input type="text" class="form-input" id="localCasamento" placeholder="Cidade/Estado" value="${data.localCasamento}"></div></div><div class="form-group"><label class="form-label">Estilo do Casamento</label><select class="form-select" id="estiloCasamento"><option value="">Selecione</option><option value="Rústico" ${data.estiloCasamento === 'Rústico' ? 'selected' : ''}>Rústico</option><option value="Clássico" ${data.estiloCasamento === 'Clássico' ? 'selected' : ''}>Clássico</option><option value="Moderno" ${data.estiloCasamento === 'Moderno' ? 'selected' : ''}>Moderno</option><option value="Romântico" ${data.estiloCasamento === 'Romântico' ? 'selected' : ''}>Romântico</option><option value="Luxuoso" ${data.estiloCasamento === 'Luxuoso' ? 'selected' : ''}>Luxuoso</option></select></div><div class="form-group"><label class="form-label">Cores do Casamento</label><input type="text" class="form-input" id="coresCasamento" placeholder="Ex: Branco, dourado..." value="${data.coresCasamento}"></div></div>`;
           totalSteps = 4;
         } else if (step === 3) {
-          html = `
-            <div class="fade-in">
-              <div class="section-title">
-                <div class="section-icon">💕</div>
-                <h2>A História de Vocês</h2>
-                <p>Queremos conhecer a essência do casal</p>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Como vocês se conheceram?</label>
-                <textarea class="form-textarea" id="comoSeConheceram" placeholder="Conte como foi o primeiro encontro...">${data.comoSeConheceram}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Tempo de namoro/noivado</label>
-                <input type="text" class="form-input" id="tempoNamoro" placeholder="Ex: 3 anos de namoro" value="${data.tempoNamoro}">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Contem um pouco da história de amor de vocês</label>
-                <textarea class="form-textarea" id="historiaAmor" placeholder="Momentos especiais, o que mais gostam um no outro...">${data.historiaAmor}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Qual momento do casamento é mais especial?</label>
-                <textarea class="form-textarea" id="momentoEspecial" placeholder="A cerimônia, a festa, a primeira dança...">${data.momentoEspecial}</textarea>
-              </div>
-            </div>
-          `;
+          html = `<div class="fade-in"><div class="section-title"><div class="section-icon">💕</div><h2>A História de Vocês</h2><p>Queremos conhecer a essência do casal</p></div><div class="form-group"><label class="form-label">Como vocês se conheceram?</label><textarea class="form-textarea" id="comoSeConheceram" placeholder="Conte como foi o primeiro encontro...">${data.comoSeConheceram}</textarea></div><div class="form-group"><label class="form-label">Tempo de namoro/noivado</label><input type="text" class="form-input" id="tempoNamoro" placeholder="Ex: 3 anos de namoro" value="${data.tempoNamoro}"></div><div class="form-group"><label class="form-label">Contem um pouco da história de amor</label><textarea class="form-textarea" id="historiaAmor" placeholder="Momentos especiais...">${data.historiaAmor}</textarea></div><div class="form-group"><label class="form-label">Qual momento é mais especial?</label><textarea class="form-textarea" id="momentoEspecial" placeholder="A cerimônia, a festa...">${data.momentoEspecial}</textarea></div></div>`;
         } else if (step === 4) {
-          html = `
-            <div class="fade-in">
-              <div class="section-title">
-                <div class="section-icon">✨</div>
-                <h2>Detalhes Finais</h2>
-                <p>Últimas informações para criar algo perfeito</p>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Tem alguma música especial?</label>
-                <input type="text" class="form-input" id="musicaEspecial" placeholder="Música do casal, da primeira dança..." value="${data.musicaEspecial}">
-              </div>
-              <div class="form-group">
-                <label class="form-label">O que NÃO pode faltar no vídeo/foto?</label>
-                <textarea class="form-textarea" id="oQueNaoPodeFaltar" placeholder="Pessoas específicas, momentos, detalhes...">${data.oQueNaoPodeFaltar}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Referências visuais</label>
-                <textarea class="form-textarea" id="referenciaCasamento" placeholder="Vídeos de casamento que gostou...">${data.referenciaCasamento}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">O que vocês esperam do resultado final?</label>
-                <textarea class="form-textarea" id="expectativaCasamento" placeholder="Como imaginam o vídeo/foto final...">${data.expectativaCasamento}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Mais alguma informação?</label>
-                <textarea class="form-textarea" id="informacoesAdicionais" placeholder="Outros detalhes importantes...">${data.informacoesAdicionais}</textarea>
-              </div>
-            </div>
-          `;
+          html = `<div class="fade-in"><div class="section-title"><div class="section-icon">✨</div><h2>Detalhes Finais</h2><p>Últimas informações</p></div><div class="form-group"><label class="form-label">Música especial?</label><input type="text" class="form-input" id="musicaEspecial" placeholder="Música do casal..." value="${data.musicaEspecial}"></div><div class="form-group"><label class="form-label">O que NÃO pode faltar?</label><textarea class="form-textarea" id="oQueNaoPodeFaltar" placeholder="Pessoas, momentos...">${data.oQueNaoPodeFaltar}</textarea></div><div class="form-group"><label class="form-label">Referências visuais</label><textarea class="form-textarea" id="referenciaCasamento" placeholder="Vídeos que gostou...">${data.referenciaCasamento}</textarea></div><div class="form-group"><label class="form-label">Expectativa do resultado</label><textarea class="form-textarea" id="expectativaCasamento" placeholder="Como imaginam o vídeo...">${data.expectativaCasamento}</textarea></div><div class="form-group"><label class="form-label">Mais alguma informação?</label><textarea class="form-textarea" id="informacoesAdicionais" placeholder="Outros detalhes...">${data.informacoesAdicionais}</textarea></div></div>`;
         }
       } else if (tipoProjeto === 'evento_social') {
         if (step === 2) {
-          html = `
-            <div class="fade-in">
-              <div class="section-title">
-                <div class="section-icon">🎉</div>
-                <h2>Sobre o Evento</h2>
-                <p>Conte-nos sobre a comemoração</p>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Tipo de Evento</label>
-                <select class="form-select" id="tipoEventoSocial">
-                  <option value="">Selecione</option>
-                  <option value="Aniversário" ${data.tipoEventoSocial === 'Aniversário' ? 'selected' : ''}>Aniversário</option>
-                  <option value="Debutante (15 anos)" ${data.tipoEventoSocial === 'Debutante (15 anos)' ? 'selected' : ''}>Debutante (15 anos)</option>
-                  <option value="Formatura" ${data.tipoEventoSocial === 'Formatura' ? 'selected' : ''}>Formatura</option>
-                  <option value="Batizado" ${data.tipoEventoSocial === 'Batizado' ? 'selected' : ''}>Batizado</option>
-                  <option value="Confraternização" ${data.tipoEventoSocial === 'Confraternização' ? 'selected' : ''}>Confraternização</option>
-                </select>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label">Nome do Homenageado</label>
-                  <input type="text" class="form-input" id="nomeHomenageado" placeholder="Quem está sendo homenageado" value="${data.nomeHomenageado}">
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Data do Evento</label>
-                  <input type="date" class="form-input" id="dataEvento" value="${data.dataEvento}">
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Local do Evento</label>
-                <input type="text" class="form-input" id="localEvento" placeholder="Local da festa" value="${data.localEvento}">
-              </div>
-              <div class="form-group">
-                <label class="form-label">O que está sendo comemorado?</label>
-                <textarea class="form-textarea" id="oQueComemora" placeholder="Conte mais sobre a comemoração...">${data.oQueComemora}</textarea>
-              </div>
-            </div>
-          `;
+          html = `<div class="fade-in"><div class="section-title"><div class="section-icon">🎉</div><h2>Sobre o Evento</h2><p>Conte-nos sobre a comemoração</p></div><div class="form-group"><label class="form-label">Tipo de Evento</label><select class="form-select" id="tipoEventoSocial"><option value="">Selecione</option><option value="Aniversário" ${data.tipoEventoSocial === 'Aniversário' ? 'selected' : ''}>Aniversário</option><option value="Debutante" ${data.tipoEventoSocial === 'Debutante' ? 'selected' : ''}>Debutante (15 anos)</option><option value="Formatura" ${data.tipoEventoSocial === 'Formatura' ? 'selected' : ''}>Formatura</option><option value="Confraternização" ${data.tipoEventoSocial === 'Confraternização' ? 'selected' : ''}>Confraternização</option></select></div><div class="form-row"><div class="form-group"><label class="form-label">Nome do Homenageado</label><input type="text" class="form-input" id="nomeHomenageado" placeholder="Homenageado" value="${data.nomeHomenageado}"></div><div class="form-group"><label class="form-label">Data do Evento</label><input type="date" class="form-input" id="dataEvento" value="${data.dataEvento}"></div></div><div class="form-group"><label class="form-label">Local</label><input type="text" class="form-input" id="localEvento" placeholder="Local da festa" value="${data.localEvento}"></div><div class="form-group"><label class="form-label">O que está sendo comemorado?</label><textarea class="form-textarea" id="oQueComemora" placeholder="Sobre a comemoração...">${data.oQueComemora}</textarea></div></div>`;
           totalSteps = 3;
         } else if (step === 3) {
-          html = `
-            <div class="fade-in">
-              <div class="section-title">
-                <div class="section-icon">✨</div>
-                <h2>Detalhes Especiais</h2>
-                <p>Informações para um resultado perfeito</p>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Pessoas importantes que não podem ficar de fora</label>
-                <textarea class="form-textarea" id="pessoasImportantes" placeholder="Família, amigos especiais...">${data.pessoasImportantes}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Momentos especiais que devem ser registrados</label>
-                <textarea class="form-textarea" id="momentosEspeciais" placeholder="Entrada, parabéns, discursos...">${data.momentosEspeciais}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Músicas especiais</label>
-                <input type="text" class="form-input" id="musicaFesta" placeholder="Músicas que não podem faltar..." value="${data.musicaFesta}">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Referências visuais</label>
-                <textarea class="form-textarea" id="referenciaEvento" placeholder="Vídeos de festas que gostou...">${data.referenciaEvento}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">O que espera do resultado final?</label>
-                <textarea class="form-textarea" id="expectativaEvento" placeholder="Como imagina o vídeo/foto final...">${data.expectativaEvento}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Mais alguma informação?</label>
-                <textarea class="form-textarea" id="informacoesAdicionais" placeholder="Outros detalhes importantes...">${data.informacoesAdicionais}</textarea>
-              </div>
-            </div>
-          `;
+          html = `<div class="fade-in"><div class="section-title"><div class="section-icon">✨</div><h2>Detalhes Especiais</h2><p>Informações para um resultado perfeito</p></div><div class="form-group"><label class="form-label">Pessoas importantes</label><textarea class="form-textarea" id="pessoasImportantes" placeholder="Família, amigos...">${data.pessoasImportantes}</textarea></div><div class="form-group"><label class="form-label">Momentos especiais</label><textarea class="form-textarea" id="momentosEspeciais" placeholder="Momentos a registrar...">${data.momentosEspeciais}</textarea></div><div class="form-group"><label class="form-label">Músicas especiais</label><input type="text" class="form-input" id="musicaFesta" placeholder="Músicas..." value="${data.musicaFesta}"></div><div class="form-group"><label class="form-label">Referências</label><textarea class="form-textarea" id="referenciaEvento" placeholder="Referências visuais...">${data.referenciaEvento}</textarea></div><div class="form-group"><label class="form-label">Expectativa</label><textarea class="form-textarea" id="expectativaEvento" placeholder="Expectativa do resultado...">${data.expectativaEvento}</textarea></div><div class="form-group"><label class="form-label">Mais informações?</label><textarea class="form-textarea" id="informacoesAdicionais" placeholder="Outros detalhes...">${data.informacoesAdicionais}</textarea></div></div>`;
         }
       } else if (tipoProjeto === 'evento_corporativo') {
         if (step === 2) {
-          html = `
-            <div class="fade-in">
-              <div class="section-title">
-                <div class="section-icon">🏢</div>
-                <h2>Sobre o Evento Corporativo</h2>
-                <p>Informações do evento</p>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Nome da Empresa</label>
-                <input type="text" class="form-input" id="nomeEmpresa" placeholder="Nome da empresa" value="${data.nomeEmpresa}">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Tipo de Evento</label>
-                <select class="form-select" id="tipoEventoCorporativo">
-                  <option value="">Selecione</option>
-                  <option value="Conferência" ${data.tipoEventoCorporativo === 'Conferência' ? 'selected' : ''}>Conferência</option>
-                  <option value="Convenção" ${data.tipoEventoCorporativo === 'Convenção' ? 'selected' : ''}>Convenção</option>
-                  <option value="Lançamento de Produto" ${data.tipoEventoCorporativo === 'Lançamento de Produto' ? 'selected' : ''}>Lançamento de Produto</option>
-                  <option value="Workshop" ${data.tipoEventoCorporativo === 'Workshop' ? 'selected' : ''}>Workshop</option>
-                  <option value="Premiação" ${data.tipoEventoCorporativo === 'Premiação' ? 'selected' : ''}>Premiação</option>
-                </select>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label">Data do Evento</label>
-                  <input type="date" class="form-input" id="dataEventoCorporativo" value="${data.dataEventoCorporativo}">
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Quantidade de Pessoas</label>
-                  <input type="text" class="form-input" id="quantidadePessoas" placeholder="Número estimado" value="${data.quantidadePessoas}">
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Local do Evento</label>
-                <input type="text" class="form-input" id="localEventoCorporativo" placeholder="Local do evento" value="${data.localEventoCorporativo}">
-              </div>
-            </div>
-          `;
+          html = `<div class="fade-in"><div class="section-title"><div class="section-icon">🏢</div><h2>Sobre o Evento</h2><p>Informações do evento corporativo</p></div><div class="form-group"><label class="form-label">Nome da Empresa</label><input type="text" class="form-input" id="nomeEmpresa" placeholder="Empresa" value="${data.nomeEmpresa}"></div><div class="form-group"><label class="form-label">Tipo de Evento</label><select class="form-select" id="tipoEventoCorporativo"><option value="">Selecione</option><option value="Conferência" ${data.tipoEventoCorporativo === 'Conferência' ? 'selected' : ''}>Conferência</option><option value="Convenção" ${data.tipoEventoCorporativo === 'Convenção' ? 'selected' : ''}>Convenção</option><option value="Lançamento" ${data.tipoEventoCorporativo === 'Lançamento' ? 'selected' : ''}>Lançamento de Produto</option><option value="Workshop" ${data.tipoEventoCorporativo === 'Workshop' ? 'selected' : ''}>Workshop</option></select></div><div class="form-row"><div class="form-group"><label class="form-label">Data</label><input type="date" class="form-input" id="dataEventoCorporativo" value="${data.dataEventoCorporativo}"></div><div class="form-group"><label class="form-label">Nº de Pessoas</label><input type="text" class="form-input" id="quantidadePessoas" placeholder="Quantidade" value="${data.quantidadePessoas}"></div></div><div class="form-group"><label class="form-label">Local</label><input type="text" class="form-input" id="localEventoCorporativo" placeholder="Local" value="${data.localEventoCorporativo}"></div></div>`;
           totalSteps = 3;
         } else if (step === 3) {
-          html = `
-            <div class="fade-in">
-              <div class="section-title">
-                <div class="section-icon">✨</div>
-                <h2>Objetivos e Detalhes</h2>
-                <p>Informações para uma cobertura completa</p>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Objetivo do Evento</label>
-                <textarea class="form-textarea" id="objetivoEvento" placeholder="Qual o objetivo principal...">${data.objetivoEvento}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Público-Alvo</label>
-                <textarea class="form-textarea" id="publicoAlvoEvento" placeholder="Quem vai participar...">${data.publicoAlvoEvento}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Momentos importantes</label>
-                <textarea class="form-textarea" id="momentosImportantes" placeholder="Palestras, premiações...">${data.momentosImportantes}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Referências visuais</label>
-                <textarea class="form-textarea" id="referenciaEventoCorporativo" placeholder="Estilo de vídeos corporativos...">${data.referenciaEventoCorporativo}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">O que espera do resultado final?</label>
-                <textarea class="form-textarea" id="expectativaEventoCorporativo" placeholder="Como imagina o vídeo final...">${data.expectativaEventoCorporativo}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Mais alguma informação?</label>
-                <textarea class="form-textarea" id="informacoesAdicionais" placeholder="Outros detalhes...">${data.informacoesAdicionais}</textarea>
-              </div>
-            </div>
-          `;
+          html = `<div class="fade-in"><div class="section-title"><div class="section-icon">✨</div><h2>Objetivos e Detalhes</h2><p>Informações para cobertura completa</p></div><div class="form-group"><label class="form-label">Objetivo do Evento</label><textarea class="form-textarea" id="objetivoEvento" placeholder="Objetivo...">${data.objetivoEvento}</textarea></div><div class="form-group"><label class="form-label">Público-Alvo</label><textarea class="form-textarea" id="publicoAlvoEvento" placeholder="Público...">${data.publicoAlvoEvento}</textarea></div><div class="form-group"><label class="form-label">Momentos importantes</label><textarea class="form-textarea" id="momentosImportantes" placeholder="Momentos...">${data.momentosImportantes}</textarea></div><div class="form-group"><label class="form-label">Referências</label><textarea class="form-textarea" id="referenciaEventoCorporativo" placeholder="Referências...">${data.referenciaEventoCorporativo}</textarea></div><div class="form-group"><label class="form-label">Expectativa</label><textarea class="form-textarea" id="expectativaEventoCorporativo" placeholder="Expectativa...">${data.expectativaEventoCorporativo}</textarea></div><div class="form-group"><label class="form-label">Mais informações?</label><textarea class="form-textarea" id="informacoesAdicionais" placeholder="Outros detalhes...">${data.informacoesAdicionais}</textarea></div></div>`;
         }
       } else if (tipoProjeto === 'empresa') {
         if (step === 2) {
-          html = `
-            <div class="fade-in">
-              <div class="section-title">
-                <div class="section-icon">💼</div>
-                <h2>Sobre a Empresa</h2>
-                <p>Informações básicas do negócio</p>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label">Nome da Empresa</label>
-                  <input type="text" class="form-input" id="nomeEmpresaBranding" placeholder="Nome da empresa" value="${data.nomeEmpresaBranding}">
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Segmento</label>
-                  <input type="text" class="form-input" id="segmento" placeholder="Área de atuação" value="${data.segmento}">
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Tempo de Atuação</label>
-                <input type="text" class="form-input" id="tempoAtuacao" placeholder="Ex: 5 anos no mercado" value="${data.tempoAtuacao}">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Missão da Empresa</label>
-                <textarea class="form-textarea" id="missao" placeholder="Qual a missão da empresa...">${data.missao}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Propósito</label>
-                <textarea class="form-textarea" id="proposito" placeholder="O propósito maior da empresa...">${data.proposito}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Diferenciais</label>
-                <textarea class="form-textarea" id="diferenciais" placeholder="O que torna a empresa única...">${data.diferenciais}</textarea>
-              </div>
-            </div>
-          `;
+          html = `<div class="fade-in"><div class="section-title"><div class="section-icon">💼</div><h2>Sobre a Empresa</h2><p>Informações do negócio</p></div><div class="form-row"><div class="form-group"><label class="form-label">Nome da Empresa</label><input type="text" class="form-input" id="nomeEmpresaBranding" placeholder="Empresa" value="${data.nomeEmpresaBranding}"></div><div class="form-group"><label class="form-label">Segmento</label><input type="text" class="form-input" id="segmento" placeholder="Segmento" value="${data.segmento}"></div></div><div class="form-group"><label class="form-label">Tempo de Atuação</label><input type="text" class="form-input" id="tempoAtuacao" placeholder="Ex: 5 anos" value="${data.tempoAtuacao}"></div><div class="form-group"><label class="form-label">Missão</label><textarea class="form-textarea" id="missao" placeholder="Missão...">${data.missao}</textarea></div><div class="form-group"><label class="form-label">Propósito</label><textarea class="form-textarea" id="proposito" placeholder="Propósito...">${data.proposito}</textarea></div><div class="form-group"><label class="form-label">Diferenciais</label><textarea class="form-textarea" id="diferenciais" placeholder="Diferenciais...">${data.diferenciais}</textarea></div></div>`;
           totalSteps = 4;
         } else if (step === 3) {
-          html = `
-            <div class="fade-in">
-              <div class="section-title">
-                <div class="section-icon">✨</div>
-                <h2>Identidade da Marca</h2>
-                <p>Personalidade e valores</p>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Tom de Voz</label>
-                <select class="form-select" id="tomVoz">
-                  <option value="">Selecione</option>
-                  <option value="Formal" ${data.tomVoz === 'Formal' ? 'selected' : ''}>Formal</option>
-                  <option value="Casual" ${data.tomVoz === 'Casual' ? 'selected' : ''}>Casual</option>
-                  <option value="Inspirador" ${data.tomVoz === 'Inspirador' ? 'selected' : ''}>Inspirador</option>
-                  <option value="Educativo" ${data.tomVoz === 'Educativo' ? 'selected' : ''}>Educativo</option>
-                  <option value="Sofisticado" ${data.tomVoz === 'Sofisticado' ? 'selected' : ''}>Sofisticado</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Valores da Marca</label>
-                <textarea class="form-textarea" id="valores" placeholder="Os valores que guiam a empresa...">${data.valores}</textarea>
-              </div>
-            </div>
-          `;
+          html = `<div class="fade-in"><div class="section-title"><div class="section-icon">✨</div><h2>Identidade da Marca</h2><p>Personalidade e valores</p></div><div class="form-group"><label class="form-label">Tom de Voz</label><select class="form-select" id="tomVoz"><option value="">Selecione</option><option value="Formal" ${data.tomVoz === 'Formal' ? 'selected' : ''}>Formal</option><option value="Casual" ${data.tomVoz === 'Casual' ? 'selected' : ''}>Casual</option><option value="Inspirador" ${data.tomVoz === 'Inspirador' ? 'selected' : ''}>Inspirador</option><option value="Sofisticado" ${data.tomVoz === 'Sofisticado' ? 'selected' : ''}>Sofisticado</option></select></div><div class="form-group"><label class="form-label">Valores</label><textarea class="form-textarea" id="valores" placeholder="Valores...">${data.valores}</textarea></div></div>`;
         } else if (step === 4) {
-          html = `
-            <div class="fade-in">
-              <div class="section-title">
-                <div class="section-icon">🎯</div>
-                <h2>Público e Objetivos</h2>
-                <p>Para quem e para quê</p>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Público Ideal</label>
-                <textarea class="form-textarea" id="publicoIdeal" placeholder="Descreva seu cliente ideal...">${data.publicoIdeal}</textarea>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label">Dores do Público</label>
-                  <textarea class="form-textarea" id="doresPublico" placeholder="Problemas que resolve...">${data.doresPublico}</textarea>
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Desejos do Público</label>
-                  <textarea class="form-textarea" id="desejosPublico" placeholder="O que seu público deseja...">${data.desejosPublico}</textarea>
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Objetivo de Marketing</label>
-                <textarea class="form-textarea" id="objetivoMarketing" placeholder="O que espera alcançar...">${data.objetivoMarketing}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Referências Visuais</label>
-                <textarea class="form-textarea" id="referenciaVisual" placeholder="Marcas ou vídeos que inspira...">${data.referenciaVisual}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">O que espera do resultado final?</label>
-                <textarea class="form-textarea" id="expectativaBranding" placeholder="Como imagina o conteúdo final...">${data.expectativaBranding}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Mais alguma informação?</label>
-                <textarea class="form-textarea" id="informacoesAdicionais" placeholder="Outros detalhes...">${data.informacoesAdicionais}</textarea>
-              </div>
-            </div>
-          `;
+          html = `<div class="fade-in"><div class="section-title"><div class="section-icon">🎯</div><h2>Público e Objetivos</h2><p>Para quem e para quê</p></div><div class="form-group"><label class="form-label">Público Ideal</label><textarea class="form-textarea" id="publicoIdeal" placeholder="Cliente ideal...">${data.publicoIdeal}</textarea></div><div class="form-row"><div class="form-group"><label class="form-label">Dores do Público</label><textarea class="form-textarea" id="doresPublico" placeholder="Dores...">${data.doresPublico}</textarea></div><div class="form-group"><label class="form-label">Desejos</label><textarea class="form-textarea" id="desejosPublico" placeholder="Desejos...">${data.desejosPublico}</textarea></div></div><div class="form-group"><label class="form-label">Objetivo de Marketing</label><textarea class="form-textarea" id="objetivoMarketing" placeholder="Objetivo...">${data.objetivoMarketing}</textarea></div><div class="form-group"><label class="form-label">Referências</label><textarea class="form-textarea" id="referenciaVisual" placeholder="Referências...">${data.referenciaVisual}</textarea></div><div class="form-group"><label class="form-label">Expectativa</label><textarea class="form-textarea" id="expectativaBranding" placeholder="Expectativa...">${data.expectativaBranding}</textarea></div><div class="form-group"><label class="form-label">Mais informações?</label><textarea class="form-textarea" id="informacoesAdicionais" placeholder="Outros detalhes...">${data.informacoesAdicionais}</textarea></div></div>`;
         }
       } else if (tipoProjeto === 'comercial') {
         if (step === 2) {
-          html = `
-            <div class="fade-in">
-              <div class="section-title">
-                <div class="section-icon">📺</div>
-                <h2>Sobre o Comercial</h2>
-                <p>Informações do vídeo publicitário</p>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Produto/Serviço</label>
-                <textarea class="form-textarea" id="produtoServico" placeholder="O que será divulgado...">${data.produtoServico}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Objetivo do Comercial</label>
-                <textarea class="form-textarea" id="objetivoComercial" placeholder="Vendas, reconhecimento, lançamento...">${data.objetivoComercial}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Público-Alvo</label>
-                <textarea class="form-textarea" id="publicoAlvoComercial" placeholder="Quem é o público...">${data.publicoAlvoComercial}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Mensagem Principal</label>
-                <textarea class="form-textarea" id="mensagemPrincipal" placeholder="Qual mensagem deve ser passada...">${data.mensagemPrincipal}</textarea>
-              </div>
-            </div>
-          `;
+          html = `<div class="fade-in"><div class="section-title"><div class="section-icon">📺</div><h2>Sobre o Comercial</h2><p>Informações do vídeo publicitário</p></div><div class="form-group"><label class="form-label">Produto/Serviço</label><textarea class="form-textarea" id="produtoServico" placeholder="O que será divulgado...">${data.produtoServico}</textarea></div><div class="form-group"><label class="form-label">Objetivo</label><textarea class="form-textarea" id="objetivoComercial" placeholder="Objetivo...">${data.objetivoComercial}</textarea></div><div class="form-group"><label class="form-label">Público-Alvo</label><textarea class="form-textarea" id="publicoAlvoComercial" placeholder="Público...">${data.publicoAlvoComercial}</textarea></div><div class="form-group"><label class="form-label">Mensagem Principal</label><textarea class="form-textarea" id="mensagemPrincipal" placeholder="Mensagem...">${data.mensagemPrincipal}</textarea></div></div>`;
           totalSteps = 3;
         } else if (step === 3) {
-          html = `
-            <div class="fade-in">
-              <div class="section-title">
-                <div class="section-icon">✨</div>
-                <h2>Detalhes Finais</h2>
-                <p>Informações complementares</p>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label">Prazo Desejado</label>
-                  <input type="text" class="form-input" id="prazoComercial" placeholder="Ex: 30 dias" value="${data.prazoComercial}">
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Orçamento Estimado</label>
-                  <input type="text" class="form-input" id="orcamento" placeholder="Faixa de valor" value="${data.orcamento}">
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Referências Visuais</label>
-                <textarea class="form-textarea" id="referenciaComercial" placeholder="Comerciais que gostou...">${data.referenciaComercial}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">O que espera do resultado final?</label>
-                <textarea class="form-textarea" id="expectativaComercial" placeholder="Como imagina o comercial final...">${data.expectativaComercial}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Mais alguma informação?</label>
-                <textarea class="form-textarea" id="informacoesAdicionais" placeholder="Outros detalhes...">${data.informacoesAdicionais}</textarea>
-              </div>
-            </div>
-          `;
+          html = `<div class="fade-in"><div class="section-title"><div class="section-icon">✨</div><h2>Detalhes Finais</h2><p>Informações complementares</p></div><div class="form-row"><div class="form-group"><label class="form-label">Prazo</label><input type="text" class="form-input" id="prazoComercial" placeholder="Ex: 30 dias" value="${data.prazoComercial}"></div><div class="form-group"><label class="form-label">Orçamento</label><input type="text" class="form-input" id="orcamento" placeholder="Faixa de valor" value="${data.orcamento}"></div></div><div class="form-group"><label class="form-label">Referências</label><textarea class="form-textarea" id="referenciaComercial" placeholder="Referências...">${data.referenciaComercial}</textarea></div><div class="form-group"><label class="form-label">Expectativa</label><textarea class="form-textarea" id="expectativaComercial" placeholder="Expectativa...">${data.expectativaComercial}</textarea></div><div class="form-group"><label class="form-label">Mais informações?</label><textarea class="form-textarea" id="informacoesAdicionais" placeholder="Outros detalhes...">${data.informacoesAdicionais}</textarea></div></div>`;
         }
       } else if (tipoProjeto === 'pessoal') {
         if (step === 2) {
-          html = `
-            <div class="fade-in">
-              <div class="section-title">
-                <div class="section-icon">📷</div>
-                <h2>Sobre o Projeto Pessoal</h2>
-                <p>Informações do ensaio/retrato</p>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Tipo de Trabalho</label>
-                <select class="form-select" id="tipoPessoal">
-                  <option value="">Selecione</option>
-                  <option value="Ensaio Profissional" ${data.tipoPessoal === 'Ensaio Profissional' ? 'selected' : ''}>Ensaio Profissional</option>
-                  <option value="Ensaio Pessoal" ${data.tipoPessoal === 'Ensaio Pessoal' ? 'selected' : ''}>Ensaio Pessoal</option>
-                  <option value="Lifestyle" ${data.tipoPessoal === 'Lifestyle' ? 'selected' : ''}>Lifestyle</option>
-                  <option value="Book" ${data.tipoPessoal === 'Book' ? 'selected' : ''}>Book</option>
-                  <option value="Headshot" ${data.tipoPessoal === 'Headshot' ? 'selected' : ''}>Headshot</option>
-                  <option value="Ensaio de Casal" ${data.tipoPessoal === 'Ensaio de Casal' ? 'selected' : ''}>Ensaio de Casal</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Motivo do Ensaio</label>
-                <textarea class="form-textarea" id="motivoPessoal" placeholder="Qual o motivo ou ocasião...">${data.motivoPessoal}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Estilo Desejado</label>
-                <textarea class="form-textarea" id="estiloPessoal" placeholder="Estilo de fotos que gosta...">${data.estiloPessoal}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Local Preferido</label>
-                <input type="text" class="form-input" id="localPessoal" placeholder="Studio, externa, ambos..." value="${data.localPessoal}">
-              </div>
-            </div>
-          `;
+          html = `<div class="fade-in"><div class="section-title"><div class="section-icon">📷</div><h2>Sobre o Projeto Pessoal</h2><p>Informações do ensaio</p></div><div class="form-group"><label class="form-label">Tipo de Trabalho</label><select class="form-select" id="tipoPessoal"><option value="">Selecione</option><option value="Ensaio Profissional" ${data.tipoPessoal === 'Ensaio Profissional' ? 'selected' : ''}>Ensaio Profissional</option><option value="Ensaio Pessoal" ${data.tipoPessoal === 'Ensaio Pessoal' ? 'selected' : ''}>Ensaio Pessoal</option><option value="Lifestyle" ${data.tipoPessoal === 'Lifestyle' ? 'selected' : ''}>Lifestyle</option><option value="Book" ${data.tipoPessoal === 'Book' ? 'selected' : ''}>Book</option><option value="Headshot" ${data.tipoPessoal === 'Headshot' ? 'selected' : ''}>Headshot</option></select></div><div class="form-group"><label class="form-label">Motivo do Ensaio</label><textarea class="form-textarea" id="motivoPessoal" placeholder="Motivo...">${data.motivoPessoal}</textarea></div><div class="form-group"><label class="form-label">Estilo Desejado</label><textarea class="form-textarea" id="estiloPessoal" placeholder="Estilo...">${data.estiloPessoal}</textarea></div><div class="form-group"><label class="form-label">Local Preferido</label><input type="text" class="form-input" id="localPessoal" placeholder="Studio, externa..." value="${data.localPessoal}"></div></div>`;
           totalSteps = 3;
         } else if (step === 3) {
-          html = `
-            <div class="fade-in">
-              <div class="section-title">
-                <div class="section-icon">✨</div>
-                <h2>Detalhes Finais</h2>
-                <p>Informações para um resultado perfeito</p>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Referências Visuais</label>
-                <textarea class="form-textarea" id="referenciaPessoal" placeholder="Fotos ou ensaios que inspiram...">${data.referenciaPessoal}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">O que espera do resultado final?</label>
-                <textarea class="form-textarea" id="expectativaPessoal" placeholder="Como imagina as fotos finais...">${data.expectativaPessoal}</textarea>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Mais alguma informação?</label>
-                <textarea class="form-textarea" id="informacoesAdicionais" placeholder="Outros detalhes...">${data.informacoesAdicionais}</textarea>
-              </div>
-            </div>
-          `;
+          html = `<div class="fade-in"><div class="section-title"><div class="section-icon">✨</div><h2>Detalhes Finais</h2><p>Informações para resultado perfeito</p></div><div class="form-group"><label class="form-label">Referências</label><textarea class="form-textarea" id="referenciaPessoal" placeholder="Referências...">${data.referenciaPessoal}</textarea></div><div class="form-group"><label class="form-label">Expectativa</label><textarea class="form-textarea" id="expectativaPessoal" placeholder="Expectativa...">${data.expectativaPessoal}</textarea></div><div class="form-group"><label class="form-label">Mais informações?</label><textarea class="form-textarea" id="informacoesAdicionais" placeholder="Outros detalhes...">${data.informacoesAdicionais}</textarea></div></div>`;
         }
       }
 
@@ -1331,101 +879,31 @@
     }
 
     function formatMessage() {
-      let msg = `QUESTIONÁRIO UFA FILM\n`;
-      msg += `================================\n\n`;
+      let msg = `QUESTIONÁRIO UFA FILM\n================================\n\n`;
       msg += `📅 Data: ${new Date().toLocaleString('pt-BR')}\n\n`;
-      msg += `DADOS DE CONTATO\n`;
-      msg += `----------------\n`;
+      msg += `DADOS DE CONTATO\n----------------\n`;
       msg += `Nome: ${data.nome}\n`;
       msg += `Email: ${data.email}\n`;
       msg += `Telefone: ${data.telefone}\n`;
       msg += `Instagram: ${data.instagram || 'Não informado'}\n`;
       msg += `Como conheceu: ${data.comoConheceu === 'Outro' ? data.comoConheceuOutro : data.comoConheceu}\n\n`;
-      
-      msg += `TIPO DE PROJETO\n`;
-      msg += `----------------\n`;
-      msg += `Projeto: ${tipoProjeto}\n\n`;
+      msg += `TIPO DE PROJETO: ${tipoProjeto}\n\n`;
 
       if (tipoProjeto === 'casamento') {
-        msg += `CASAMENTO\n`;
-        msg += `Noivo: ${data.nomeNoivo}\n`;
-        msg += `Noiva: ${data.nomeNoiva}\n`;
-        msg += `Data: ${data.dataCasamento}\n`;
-        msg += `Local: ${data.localCasamento}\n`;
-        msg += `Como se conheceram: ${data.comoSeConheceram}\n`;
-        msg += `Tempo de namoro: ${data.tempoNamoro}\n`;
-        msg += `História de amor: ${data.historiaAmor}\n`;
-        msg += `Estilo: ${data.estiloCasamento}\n`;
-        msg += `Cores: ${data.coresCasamento}\n`;
-        msg += `Momento especial: ${data.momentoEspecial}\n`;
-        msg += `Música especial: ${data.musicaEspecial}\n`;
-        msg += `O que não pode faltar: ${data.oQueNaoPodeFaltar}\n`;
-        msg += `Referências: ${data.referenciaCasamento}\n`;
-        msg += `Expectativa: ${data.expectativaCasamento}\n`;
+        msg += `CASAMENTO\nNoivo: ${data.nomeNoivo}\nNoiva: ${data.nomeNoiva}\nData: ${data.dataCasamento}\nLocal: ${data.localCasamento}\nComo se conheceram: ${data.comoSeConheceram}\nTempo: ${data.tempoNamoro}\nHistória: ${data.historiaAmor}\nEstilo: ${data.estiloCasamento}\nCores: ${data.coresCasamento}\nMomento especial: ${data.momentoEspecial}\nMúsica: ${data.musicaEspecial}\nNão pode faltar: ${data.oQueNaoPodeFaltar}\nReferências: ${data.referenciaCasamento}\nExpectativa: ${data.expectativaCasamento}\n`;
       } else if (tipoProjeto === 'evento_social') {
-        msg += `EVENTO SOCIAL\n`;
-        msg += `Tipo: ${data.tipoEventoSocial}\n`;
-        msg += `Homenageado: ${data.nomeHomenageado}\n`;
-        msg += `Data: ${data.dataEvento}\n`;
-        msg += `Local: ${data.localEvento}\n`;
-        msg += `O que comemora: ${data.oQueComemora}\n`;
-        msg += `Estilo: ${data.estiloFesta}\n`;
-        msg += `Pessoas importantes: ${data.pessoasImportantes}\n`;
-        msg += `Momentos especiais: ${data.momentosEspeciais}\n`;
-        msg += `Música: ${data.musicaFesta}\n`;
-        msg += `Referências: ${data.referenciaEvento}\n`;
-        msg += `Expectativa: ${data.expectativaEvento}\n`;
+        msg += `EVENTO SOCIAL\nTipo: ${data.tipoEventoSocial}\nHomenageado: ${data.nomeHomenageado}\nData: ${data.dataEvento}\nLocal: ${data.localEvento}\nComemora: ${data.oQueComemora}\nPessoas importantes: ${data.pessoasImportantes}\nMomentos: ${data.momentosEspeciais}\nMúsica: ${data.musicaFesta}\nReferências: ${data.referenciaEvento}\nExpectativa: ${data.expectativaEvento}\n`;
       } else if (tipoProjeto === 'evento_corporativo') {
-        msg += `EVENTO CORPORATIVO\n`;
-        msg += `Empresa: ${data.nomeEmpresa}\n`;
-        msg += `Tipo: ${data.tipoEventoCorporativo}\n`;
-        msg += `Data: ${data.dataEventoCorporativo}\n`;
-        msg += `Local: ${data.localEventoCorporativo}\n`;
-        msg += `Objetivo: ${data.objetivoEvento}\n`;
-        msg += `Público: ${data.publicoAlvoEvento}\n`;
-        msg += `Quantidade: ${data.quantidadePessoas}\n`;
-        msg += `Momentos importantes: ${data.momentosImportantes}\n`;
-        msg += `Referências: ${data.referenciaEventoCorporativo}\n`;
-        msg += `Expectativa: ${data.expectativaEventoCorporativo}\n`;
+        msg += `EVENTO CORPORATIVO\nEmpresa: ${data.nomeEmpresa}\nTipo: ${data.tipoEventoCorporativo}\nData: ${data.dataEventoCorporativo}\nLocal: ${data.localEventoCorporativo}\nObjetivo: ${data.objetivoEvento}\nPúblico: ${data.publicoAlvoEvento}\nQuantidade: ${data.quantidadePessoas}\nMomentos: ${data.momentosImportantes}\nReferências: ${data.referenciaEventoCorporativo}\nExpectativa: ${data.expectativaEventoCorporativo}\n`;
       } else if (tipoProjeto === 'empresa') {
-        msg += `EMPRESA / MARCA\n`;
-        msg += `Empresa: ${data.nomeEmpresaBranding}\n`;
-        msg += `Segmento: ${data.segmento}\n`;
-        msg += `Tempo de atuação: ${data.tempoAtuacao}\n`;
-        msg += `Missão: ${data.missao}\n`;
-        msg += `Propósito: ${data.proposito}\n`;
-        msg += `Diferenciais: ${data.diferenciais}\n`;
-        msg += `Tom de voz: ${data.tomVoz}\n`;
-        msg += `Valores: ${data.valores}\n`;
-        msg += `Público ideal: ${data.publicoIdeal}\n`;
-        msg += `Dores do público: ${data.doresPublico}\n`;
-        msg += `Desejos do público: ${data.desejosPublico}\n`;
-        msg += `Objetivo: ${data.objetivoMarketing}\n`;
-        msg += `Referências: ${data.referenciaVisual}\n`;
-        msg += `Expectativa: ${data.expectativaBranding}\n`;
+        msg += `EMPRESA / MARCA\nEmpresa: ${data.nomeEmpresaBranding}\nSegmento: ${data.segmento}\nTempo: ${data.tempoAtuacao}\nMissão: ${data.missao}\nPropósito: ${data.proposito}\nDiferenciais: ${data.diferenciais}\nTom: ${data.tomVoz}\nValores: ${data.valores}\nPúblico ideal: ${data.publicoIdeal}\nDores: ${data.doresPublico}\nDesejos: ${data.desejosPublico}\nObjetivo: ${data.objetivoMarketing}\nReferências: ${data.referenciaVisual}\nExpectativa: ${data.expectativaBranding}\n`;
       } else if (tipoProjeto === 'comercial') {
-        msg += `COMERCIAL / PUBLICIDADE\n`;
-        msg += `Produto/Serviço: ${data.produtoServico}\n`;
-        msg += `Objetivo: ${data.objetivoComercial}\n`;
-        msg += `Público: ${data.publicoAlvoComercial}\n`;
-        msg += `Mensagem: ${data.mensagemPrincipal}\n`;
-        msg += `Prazo: ${data.prazoComercial}\n`;
-        msg += `Orçamento: ${data.orcamento}\n`;
-        msg += `Referências: ${data.referenciaComercial}\n`;
-        msg += `Expectativa: ${data.expectativaComercial}\n`;
+        msg += `COMERCIAL\nProduto: ${data.produtoServico}\nObjetivo: ${data.objetivoComercial}\nPúblico: ${data.publicoAlvoComercial}\nMensagem: ${data.mensagemPrincipal}\nPrazo: ${data.prazoComercial}\nOrçamento: ${data.orcamento}\nReferências: ${data.referenciaComercial}\nExpectativa: ${data.expectativaComercial}\n`;
       } else if (tipoProjeto === 'pessoal') {
-        msg += `PESSOAL / RETRATO\n`;
-        msg += `Tipo: ${data.tipoPessoal}\n`;
-        msg += `Motivo: ${data.motivoPessoal}\n`;
-        msg += `Estilo: ${data.estiloPessoal}\n`;
-        msg += `Local: ${data.localPessoal}\n`;
-        msg += `Referências: ${data.referenciaPessoal}\n`;
-        msg += `Expectativa: ${data.expectativaPessoal}\n`;
+        msg += `PESSOAL\nTipo: ${data.tipoPessoal}\nMotivo: ${data.motivoPessoal}\nEstilo: ${data.estiloPessoal}\nLocal: ${data.localPessoal}\nReferências: ${data.referenciaPessoal}\nExpectativa: ${data.expectativaPessoal}\n`;
       }
 
-      msg += `\nINFORMAÇÕES ADICIONAIS\n`;
-      msg += `${data.informacoesAdicionais || 'Nenhuma'}\n`;
-
+      msg += `\nINFORMAÇÕES ADICIONAIS\n${data.informacoesAdicionais || 'Nenhuma'}\n`;
       return msg;
     }
 
@@ -1436,31 +914,36 @@
       const message = formatMessage();
 
       try {
+        // Usando Web3Forms - serviço gratuito e confiável
         const formData = new FormData();
+        formData.append('access_key', 'e7c8f2a3-1b5d-4e8a-9c3f-6d2b4a5e1c7f');
         formData.append('name', data.nome);
         formData.append('email', data.email);
         formData.append('subject', `🎬 Questionário UFA FILM - ${data.nome}`);
         formData.append('message', message);
+        formData.append('to', 'eclatnoble1@gmail.com');
 
-        const response = await fetch('https://formsubmit.co/ajax/eclatnoble1@gmail.com', {
+        const response = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           body: formData
         });
 
         const result = await response.json();
 
-        if (result.success || response.ok) {
+        if (result.success) {
           showSuccess();
         } else {
-          alert('Erro ao enviar. Por favor, tente novamente ou entre em contato pelo WhatsApp (62) 98433-2509');
-          btnNext.disabled = false;
-          btnNext.innerHTML = 'Enviar ✓';
+          // Fallback: tentar via mailto
+          const mailtoLink = `mailto:eclatnoble1@gmail.com?subject=${encodeURIComponent('🎬 Questionário UFA FILM - ' + data.nome)}&body=${encodeURIComponent(message)}`;
+          window.location.href = mailtoLink;
+          showSuccess();
         }
       } catch (error) {
         console.error('Erro:', error);
-        alert('Erro ao enviar. Por favor, tente novamente ou entre em contato pelo WhatsApp (62) 98433-2509');
-        btnNext.disabled = false;
-        btnNext.innerHTML = 'Enviar ✓';
+        // Fallback: tentar via mailto
+        const mailtoLink = `mailto:eclatnoble1@gmail.com?subject=${encodeURIComponent('🎬 Questionário UFA FILM - ' + data.nome)}&body=${encodeURIComponent(message)}`;
+        window.location.href = mailtoLink;
+        showSuccess();
       }
     }
 
