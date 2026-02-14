@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UFA FILM - Questionário</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #050505;
+      color: #ffffff;
+      min-height: 100vh;
+    }
+
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 16px 20px;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #D4AF37, #00f3ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .header-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #fff, #D4AF37);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-subtitle {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: #00f3ff;
+      text-transform: uppercase;
+    }
+
+    .main {
+      padding: 100px 20px 40px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .progress-container {
+      margin-bottom: 30px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .progress-step {
+      font-size: 14px;
+      color: #00f3ff;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .progress-percent {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #1a1a1a;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #D4AF37, #00f3ff);
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    .form-card {
+      background: #0a0a0a;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 30px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 15px;
+      font-size: 40px;
+    }
+
+    .section-title h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: #a0a0a0;
+      font-size: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      color: #a0a0a0;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .form-label .required {
+      color: #D4AF37;
+    }
+
+    .form-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 16px;
+      background: #050505;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #00f3ff;
+    }
+
+    .form-input::placeholder {
+      color: #666;
+    }
+
+    .form-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 14px 16px;
+      background: #050505;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      resize: vertical;
+      transition: border-color 0.2s;
+    }
+
+    .form-textarea:focus {
+      outline: none;
+      border-color: #00f3ff;
+    }
+
+    .form-textarea::placeholder {
+      color: #666;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .options-grid.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: #050505;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .option-item:hover {
+      border-color: rgba(0, 243, 255, 0.5);
+    }
+
+    .option-item input[type="radio"],
+    .option-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #D4AF37;
+      cursor: pointer;
+    }
+
+    .option-item label {
+      color: #a0a0a0;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .project-types {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    @media (max-width: 500px) {
+      .project-types {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .project-card {
+      padding: 20px;
+      background: #050505;
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .project-card:hover {
+      border-color: rgba(0, 243, 255, 0.5);
+    }
+
+    .project-card.selected {
+      border-color: #D4AF37;
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .project-card-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .project-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #a0a0a0;
+    }
+
+    .project-card.selected .project-card-icon {
+      background: #D4AF37;
+      color: #000;
+    }
+
+    .project-card-title {
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .project-card.selected .project-card-title {
+      color: #D4AF37;
+    }
+
+    .project-card-desc {
+      font-size: 13px;
+      color: #a0a0a0;
+    }
+
+    .form-select {
+      width: 100%;
+      height: 48px;
+      padding: 0 16px;
+      background: #050505;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 15px;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6,9 12,15 18,9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 18px;
+    }
+
+    .form-select:focus {
+      outline: none;
+      border-color: #00f3ff;
+    }
+
+    .form-select option {
+      background: #0a0a0a;
+      color: #fff;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .btn {
+      height: 48px;
+      padding: 0 24px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #D4AF37;
+    }
+
+    .btn-outline:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #D4AF37, #00f3ff);
+      border: none;
+      color: #000;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+      transform: scale(1.02);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .success-screen {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .success-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2px solid #D4AF37;
+      background: rgba(212, 175, 55, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 30px;
+      font-size: 48px;
+    }
+
+    .success-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      background: linear-gradient(90deg, #fff, #D4AF37);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .success-text {
+      color: #a0a0a0;
+      font-size: 17px;
+      margin-bottom: 30px;
+    }
+
+    .success-text span {
+      color: #D4AF37;
+      font-weight: 600;
+    }
+
+    .success-card {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 25px;
+      background: #0a0a0a;
+      max-width: 350px;
+      margin: 0 auto;
+    }
+
+    .success-card-title {
+      color: #00f3ff;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .success-card-subtitle {
+      color: #a0a0a0;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .success-card-contact {
+      color: #a0a0a0;
+      font-size: 14px;
+    }
+
+    .success-card-contact p {
+      margin: 5px 0;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .footer p {
+      margin: 5px 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.3s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #000;
+      border-radius: 50%;
+      border-top-color: transparent;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">🎬</div>
+      <div>
+        <div class="header-title">UFA FILM</div>
+        <div class="header-subtitle">Questionário</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="progress-container">
+      <div class="progress-label">
+        <span class="progress-step" id="stepLabel">Seus Dados</span>
+        <span class="progress-percent" id="progressPercent">20%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 20%"></div>
+      </div>
+    </div>
+
+    <div class="form-card" id="formContainer">
+      <div id="step0" class="fade-in">
+        <div class="section-title">
+          <h2>Seus Dados</h2>
+          <p>Para entrarmos em contato sobre seu projeto</p>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Nome Completo <span class="required">*</span></label>
+          <input type="text" class="form-input" id="nome" placeholder="Seu nome">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">E-mail <span class="required">*</span></label>
+            <input type="email" class="form-input" id="email" placeholder="seu@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp <span class="required">*</span></label>
+            <input type="tel" class="form-input" id="telefone" placeholder="(00) 00000-0000">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Instagram</label>
+          <input type="text" class="form-input" id="instagram" placeholder="@seuinstagram">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Como conheceu a UFA FILM? <span class="required">*</span></label>
+          <div class="options-grid" id="comoConheceu">
+            <div class="option-item">
+              <input type="radio" name="comoConheceu" value="Instagram" id="ch1">
+              <label for="ch1">Instagram</label>
+            </div>
+            <div class="option-item">
+              <input type="radio" name="comoConheceu" value="Google" id="ch2">
+              <label for="ch2">Google</label>
+            </div>
+            <div class="option-item">
+              <input type="radio" name="comoConheceu" value="Indicação" id="ch3">
+              <label for="ch3">Indicação</label>
+            </div>
+            <div class="option-item">
+              <input type="radio" name="comoConheceu" value="Evento" id="ch4">
+              <label for="ch4">Evento</label>
+            </div>
+            <div class="option-item">
+              <input type="radio" name="comoConheceu" value="Já era cliente" id="ch5">
+              <label for="ch5">Já era cliente</label>
+            </div>
+            <div class="option-item">
+              <input type="radio" name="comoConheceu" value="Outro" id="ch6">
+              <label for="ch6">Outro</label>
+            </div>
+          </div>
+          <input type="text" class="form-input hidden" id="comoConheceuOutro" placeholder="Especifique" style="margin-top: 10px;">
+        </div>
+      </div>
+
+      <div id="step1" class="hidden fade-in">
+        <div class="section-title">
+          <h2>Qual é o seu projeto?</h2>
+          <p>Selecione o tipo para personalizarmos as perguntas</p>
+        </div>
+
+        <div class="project-types" id="projectTypes">
+          <div class="project-card" data-type="casamento">
+            <div class="project-card-header">
+              <div class="project-card-icon">💒</div>
+              <div>
+                <div class="project-card-title">Casamento</div>
+                <div class="project-card-desc">Registro do seu dia especial</div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card" data-type="evento_social">
+            <div class="project-card-header">
+              <div class="project-card-icon">🎉</div>
+              <div>
+                <div class="project-card-title">Evento Social</div>
+                <div class="project-card-desc">Aniversário, formatura, festa</div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card" data-type="evento_corporativo">
+            <div class="project-card-header">
+              <div class="project-card-icon">🏢</div>
+              <div>
+                <div class="project-card-title">Evento Corporativo</div>
+                <div class="project-card-desc">Conferência, lançamento, convenção</div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card" data-type="empresa">
+            <div class="project-card-header">
+              <div class="project-card-icon">💼</div>
+              <div>
+                <div class="project-card-title">Empresa / Marca</div>
+                <div class="project-card-desc">Branding, institucional, redes sociais</div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card" data-type="comercial">
+            <div class="project-card-header">
+              <div class="project-card-icon">📺</div>
+              <div>
+                <div class="project-card-title">Comercial / Publicidade</div>
+                <div class="project-card-desc">Vídeo publicitário, campanha</div>
+              </div>
+            </div>
+          </div>
+          <div class="project-card" data-type="pessoal">
+            <div class="project-card-header">
+              <div class="project-card-icon">📷</div>
+              <div>
+                <div class="project-card-title">Pessoal / Retrato</div>
+                <div class="project-card-desc">Ensaio, lifestyle, pessoal</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="dynamicSteps"></div>
+
+      <div id="successScreen" class="hidden">
+        <div class="success-screen">
+          <div class="success-icon">✓</div>
+          <h1 class="success-title">Enviado com Sucesso!</h1>
+          <p class="success-text">Obrigado, <span id="successNome">Cliente</span>! Recebemos seu questionário e entraremos em contato em breve.</p>
+          <div class="success-card">
+            <p class="success-card-title">UFA FILM</p>
+            <p class="success-card-subtitle">Produção Audiovisual de Alto Padrão</p>
+            <div class="success-card-contact">
+              <p>📧 eclatnoble1@gmail.com</p>
+              <p>📱 (62) 98433-2509</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="buttons" id="buttonsArea">
+      <button class="btn btn-outline" id="btnBack" disabled>← Voltar</button>
+      <button class="btn btn-primary" id="btnNext">Próximo →</button>
+    </div>
+
+    <div class="footer">
+      <p>📧 eclatnoble1@gmail.com · 📱 (62) 98433-2509</p>
+      <p>UFA FILM - Produção Audiovisual de Alto Padrão</p>
+    </div>
+  </main>
+
+  <script>
+    let step = 0;
+    let tipoProjeto = '';
+    let totalSteps = 2;
+
+    const data = {
+      nome: '',
+      email: '',
+      telefone: '',
+      instagram: '',
+      comoConheceu: '',
+      comoConheceuOutro: '',
+      tipoProjeto: '',
+      nomeNoivo: '',
+      nomeNoiva: '',
+      dataCasamento: '',
+      localCasamento: '',
+      comoSeConheceram: '',
+      tempoNamoro: '',
+      historiaAmor: '',
+      estiloCasamento: '',
+      coresCasamento: '',
+      momentoEspecial: '',
+      musicaEspecial: '',
+      oQueNaoPodeFaltar: '',
+      referenciaCasamento: '',
+      expectativaCasamento: '',
+      tipoEventoSocial: '',
+      nomeHomenageado: '',
+      dataEvento: '',
+      localEvento: '',
+      oQueComemora: '',
+      estiloFesta: '',
+      pessoasImportantes: '',
+      momentosEspeciais: '',
+      musicaFesta: '',
+      referenciaEvento: '',
+      expectativaEvento: '',
+      nomeEmpresa: '',
+      tipoEventoCorporativo: '',
+      dataEventoCorporativo: '',
+      localEventoCorporativo: '',
+      objetivoEvento: '',
+      publicoAlvoEvento: '',
+      quantidadePessoas: '',
+      momentosImportantes: '',
+      referenciaEventoCorporativo: '',
+      expectativaEventoCorporativo: '',
+      nomeEmpresaBranding: '',
+      segmento: '',
+      tempoAtuacao: '',
+      missao: '',
+      proposito: '',
+      diferenciais: '',
+      personalidadeMarca: [],
+      tomVoz: '',
+      valores: '',
+      publicoIdeal: '',
+      doresPublico: '',
+      desejosPublico: '',
+      objetivoMarketing: '',
+      concorrentes: '',
+      referenciaVisual: '',
+      expectativaBranding: '',
+      produtoServico: '',
+      objetivoComercial: '',
+      publicoAlvoComercial: '',
+      mensagemPrincipal: '',
+      ondeVeicular: [],
+      prazoComercial: '',
+      orcamento: '',
+      referenciaComercial: '',
+      expectativaComercial: '',
+      tipoPessoal: '',
+      motivoPessoal: '',
+      estiloPessoal: '',
+      localPessoal: '',
+      referenciaPessoal: '',
+      expectativaPessoal: '',
+      informacoesAdicionais: ''
+    };
+
+    const stepLabel = document.getElementById('stepLabel');
+    const progressPercent = document.getElementById('progressPercent');
+    const progressFill = document.getElementById('progressFill');
+    const btnBack = document.getElementById('btnBack');
+    const btnNext = document.getElementById('btnNext');
+    const dynamicSteps = document.getElementById('dynamicSteps');
+    const successScreen = document.getElementById('successScreen');
+    const formContainer = document.getElementById('formContainer');
+
+    function updateProgress() {
+      const percent = Math.round(((step + 1) / (totalSteps + 1)) * 100);
+      progressPercent.textContent = percent + '%';
+      progressFill.style.width = percent + '%';
+      const labels = ['Seus Dados', 'Tipo de Projeto', 'Perguntas', 'Perguntas', 'Perguntas'];
+      stepLabel.textContent = labels[Math.min(step, labels.length - 1)];
+    }
+
+    function validateStep() {
+      if (step === 0) {
+        return data.nome && data.email && data.telefone && data.comoConheceu;
+      }
+      if (step === 1) {
+        return data.tipoProjeto !== '';
+      }
+      return true;
+    }
+
+    function showStep() {
+      document.getElementById('step0').classList.toggle('hidden', step !== 0);
+      document.getElementById('step1').classList.toggle('hidden', step !== 1);
+      dynamicSteps.innerHTML = '';
+      
+      if (step >= 2) {
+        renderDynamicStep();
+      }
+
+      btnBack.disabled = step === 0;
+      
+      if (step === totalSteps) {
+        btnNext.innerHTML = 'Enviar ✓';
+      } else {
+        btnNext.innerHTML = 'Próximo →';
+      }
+
+      updateProgress();
+    }
+
+    function renderDynamicStep() {
+      let html = '';
+      
+      if (tipoProjeto === 'casamento') {
+        if (step === 2) {
+          html = `
+            <div class="fade-in">
+              <div class="section-title">
+                <div class="section-icon">💒</div>
+                <h2>Sobre o Casamento</h2>
+                <p>Informações do grande dia</p>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Nome do Noivo</label>
+                  <input type="text" class="form-input" id="nomeNoivo" placeholder="Nome do noivo" value="${data.nomeNoivo}">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Nome da Noiva</label>
+                  <input type="text" class="form-input" id="nomeNoiva" placeholder="Nome da noiva" value="${data.nomeNoiva}">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Data do Casamento</label>
+                  <input type="date" class="form-input" id="dataCasamento" value="${data.dataCasamento}">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Local</label>
+                  <input type="text" class="form-input" id="localCasamento" placeholder="Cidade/Estado" value="${data.localCasamento}">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Estilo do Casamento</label>
+                <select class="form-select" id="estiloCasamento">
+                  <option value="">Selecione o estilo</option>
+                  <option value="Rústico" ${data.estiloCasamento === 'Rústico' ? 'selected' : ''}>Rústico</option>
+                  <option value="Clássico" ${data.estiloCasamento === 'Clássico' ? 'selected' : ''}>Clássico</option>
+                  <option value="Moderno" ${data.estiloCasamento === 'Moderno' ? 'selected' : ''}>Moderno</option>
+                  <option value="Romântico" ${data.estiloCasamento === 'Romântico' ? 'selected' : ''}>Romântico</option>
+                  <option value="Boho" ${data.estiloCasamento === 'Boho' ? 'selected' : ''}>Boho</option>
+                  <option value="Luxuoso" ${data.estiloCasamento === 'Luxuoso' ? 'selected' : ''}>Luxuoso</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Cores do Casamento</label>
+                <input type="text" class="form-input" id="coresCasamento" placeholder="Ex: Branco, dourado..." value="${data.coresCasamento}">
+              </div>
+            </div>
+          `;
+          totalSteps = 4;
+        } else if (step === 3) {
+          html = `
+            <div class="fade-in">
+              <div class="section-title">
+                <div class="section-icon">💕</div>
+                <h2>A História de Vocês</h2>
+                <p>Queremos conhecer a essência do casal</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Como vocês se conheceram?</label>
+                <textarea class="form-textarea" id="comoSeConheceram" placeholder="Conte como foi o primeiro encontro...">${data.comoSeConheceram}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tempo de namoro/noivado</label>
+                <input type="text" class="form-input" id="tempoNamoro" placeholder="Ex: 3 anos de namoro" value="${data.tempoNamoro}">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Contem um pouco da história de amor de vocês</label>
+                <textarea class="form-textarea" id="historiaAmor" placeholder="Momentos especiais, o que mais gostam um no outro...">${data.historiaAmor}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Qual momento do casamento é mais especial?</label>
+                <textarea class="form-textarea" id="momentoEspecial" placeholder="A cerimônia, a festa, a primeira dança...">${data.momentoEspecial}</textarea>
+              </div>
+            </div>
+          `;
+        } else if (step === 4) {
+          html = `
+            <div class="fade-in">
+              <div class="section-title">
+                <div class="section-icon">✨</div>
+                <h2>Detalhes Finais</h2>
+                <p>Últimas informações para criar algo perfeito</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tem alguma música especial?</label>
+                <input type="text" class="form-input" id="musicaEspecial" placeholder="Música do casal, da primeira dança..." value="${data.musicaEspecial}">
+              </div>
+              <div class="form-group">
+                <label class="form-label">O que NÃO pode faltar no vídeo/foto?</label>
+                <textarea class="form-textarea" id="oQueNaoPodeFaltar" placeholder="Pessoas específicas, momentos, detalhes...">${data.oQueNaoPodeFaltar}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Referências visuais</label>
+                <textarea class="form-textarea" id="referenciaCasamento" placeholder="Vídeos de casamento que gostou...">${data.referenciaCasamento}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">O que vocês esperam do resultado final?</label>
+                <textarea class="form-textarea" id="expectativaCasamento" placeholder="Como imaginam o vídeo/foto final...">${data.expectativaCasamento}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mais alguma informação?</label>
+                <textarea class="form-textarea" id="informacoesAdicionais" placeholder="Outros detalhes importantes...">${data.informacoesAdicionais}</textarea>
+              </div>
+            </div>
+          `;
+        }
+      } else if (tipoProjeto === 'evento_social') {
+        if (step === 2) {
+          html = `
+            <div class="fade-in">
+              <div class="section-title">
+                <div class="section-icon">🎉</div>
+                <h2>Sobre o Evento</h2>
+                <p>Conte-nos sobre a comemoração</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tipo de Evento</label>
+                <select class="form-select" id="tipoEventoSocial">
+                  <option value="">Selecione</option>
+                  <option value="Aniversário" ${data.tipoEventoSocial === 'Aniversário' ? 'selected' : ''}>Aniversário</option>
+                  <option value="Debutante (15 anos)" ${data.tipoEventoSocial === 'Debutante (15 anos)' ? 'selected' : ''}>Debutante (15 anos)</option>
+                  <option value="Formatura" ${data.tipoEventoSocial === 'Formatura' ? 'selected' : ''}>Formatura</option>
+                  <option value="Batizado" ${data.tipoEventoSocial === 'Batizado' ? 'selected' : ''}>Batizado</option>
+                  <option value="Confraternização" ${data.tipoEventoSocial === 'Confraternização' ? 'selected' : ''}>Confraternização</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Nome do Homenageado</label>
+                  <input type="text" class="form-input" id="nomeHomenageado" placeholder="Quem está sendo homenageado" value="${data.nomeHomenageado}">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Data do Evento</label>
+                  <input type="date" class="form-input" id="dataEvento" value="${data.dataEvento}">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Local do Evento</label>
+                <input type="text" class="form-input" id="localEvento" placeholder="Local da festa" value="${data.localEvento}">
+              </div>
+              <div class="form-group">
+                <label class="form-label">O que está sendo comemorado?</label>
+                <textarea class="form-textarea" id="oQueComemora" placeholder="Conte mais sobre a comemoração...">${data.oQueComemora}</textarea>
+              </div>
+            </div>
+          `;
+          totalSteps = 3;
+        } else if (step === 3) {
+          html = `
+            <div class="fade-in">
+              <div class="section-title">
+                <div class="section-icon">✨</div>
+                <h2>Detalhes Especiais</h2>
+                <p>Informações para um resultado perfeito</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Pessoas importantes que não podem ficar de fora</label>
+                <textarea class="form-textarea" id="pessoasImportantes" placeholder="Família, amigos especiais...">${data.pessoasImportantes}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Momentos especiais que devem ser registrados</label>
+                <textarea class="form-textarea" id="momentosEspeciais" placeholder="Entrada, parabéns, discursos...">${data.momentosEspeciais}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Músicas especiais</label>
+                <input type="text" class="form-input" id="musicaFesta" placeholder="Músicas que não podem faltar..." value="${data.musicaFesta}">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Referências visuais</label>
+                <textarea class="form-textarea" id="referenciaEvento" placeholder="Vídeos de festas que gostou...">${data.referenciaEvento}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">O que espera do resultado final?</label>
+                <textarea class="form-textarea" id="expectativaEvento" placeholder="Como imagina o vídeo/foto final...">${data.expectativaEvento}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mais alguma informação?</label>
+                <textarea class="form-textarea" id="informacoesAdicionais" placeholder="Outros detalhes importantes...">${data.informacoesAdicionais}</textarea>
+              </div>
+            </div>
+          `;
+        }
+      } else if (tipoProjeto === 'evento_corporativo') {
+        if (step === 2) {
+          html = `
+            <div class="fade-in">
+              <div class="section-title">
+                <div class="section-icon">🏢</div>
+                <h2>Sobre o Evento Corporativo</h2>
+                <p>Informações do evento</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nome da Empresa</label>
+                <input type="text" class="form-input" id="nomeEmpresa" placeholder="Nome da empresa" value="${data.nomeEmpresa}">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tipo de Evento</label>
+                <select class="form-select" id="tipoEventoCorporativo">
+                  <option value="">Selecione</option>
+                  <option value="Conferência" ${data.tipoEventoCorporativo === 'Conferência' ? 'selected' : ''}>Conferência</option>
+                  <option value="Convenção" ${data.tipoEventoCorporativo === 'Convenção' ? 'selected' : ''}>Convenção</option>
+                  <option value="Lançamento de Produto" ${data.tipoEventoCorporativo === 'Lançamento de Produto' ? 'selected' : ''}>Lançamento de Produto</option>
+                  <option value="Workshop" ${data.tipoEventoCorporativo === 'Workshop' ? 'selected' : ''}>Workshop</option>
+                  <option value="Premiação" ${data.tipoEventoCorporativo === 'Premiação' ? 'selected' : ''}>Premiação</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Data do Evento</label>
+                  <input type="date" class="form-input" id="dataEventoCorporativo" value="${data.dataEventoCorporativo}">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Quantidade de Pessoas</label>
+                  <input type="text" class="form-input" id="quantidadePessoas" placeholder="Número estimado" value="${data.quantidadePessoas}">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Local do Evento</label>
+                <input type="text" class="form-input" id="localEventoCorporativo" placeholder="Local do evento" value="${data.localEventoCorporativo}">
+              </div>
+            </div>
+          `;
+          totalSteps = 3;
+        } else if (step === 3) {
+          html = `
+            <div class="fade-in">
+              <div class="section-title">
+                <div class="section-icon">✨</div>
+                <h2>Objetivos e Detalhes</h2>
+                <p>Informações para uma cobertura completa</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Objetivo do Evento</label>
+                <textarea class="form-textarea" id="objetivoEvento" placeholder="Qual o objetivo principal...">${data.objetivoEvento}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Público-Alvo</label>
+                <textarea class="form-textarea" id="publicoAlvoEvento" placeholder="Quem vai participar...">${data.publicoAlvoEvento}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Momentos importantes</label>
+                <textarea class="form-textarea" id="momentosImportantes" placeholder="Palestras, premiações...">${data.momentosImportantes}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Referências visuais</label>
+                <textarea class="form-textarea" id="referenciaEventoCorporativo" placeholder="Estilo de vídeos corporativos...">${data.referenciaEventoCorporativo}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">O que espera do resultado final?</label>
+                <textarea class="form-textarea" id="expectativaEventoCorporativo" placeholder="Como imagina o vídeo final...">${data.expectativaEventoCorporativo}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mais alguma informação?</label>
+                <textarea class="form-textarea" id="informacoesAdicionais" placeholder="Outros detalhes...">${data.informacoesAdicionais}</textarea>
+              </div>
+            </div>
+          `;
+        }
+      } else if (tipoProjeto === 'empresa') {
+        if (step === 2) {
+          html = `
+            <div class="fade-in">
+              <div class="section-title">
+                <div class="section-icon">💼</div>
+                <h2>Sobre a Empresa</h2>
+                <p>Informações básicas do negócio</p>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Nome da Empresa</label>
+                  <input type="text" class="form-input" id="nomeEmpresaBranding" placeholder="Nome da empresa" value="${data.nomeEmpresaBranding}">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Segmento</label>
+                  <input type="text" class="form-input" id="segmento" placeholder="Área de atuação" value="${data.segmento}">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tempo de Atuação</label>
+                <input type="text" class="form-input" id="tempoAtuacao" placeholder="Ex: 5 anos no mercado" value="${data.tempoAtuacao}">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Missão da Empresa</label>
+                <textarea class="form-textarea" id="missao" placeholder="Qual a missão da empresa...">${data.missao}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Propósito</label>
+                <textarea class="form-textarea" id="proposito" placeholder="O propósito maior da empresa...">${data.proposito}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Diferenciais</label>
+                <textarea class="form-textarea" id="diferenciais" placeholder="O que torna a empresa única...">${data.diferenciais}</textarea>
+              </div>
+            </div>
+          `;
+          totalSteps = 4;
+        } else if (step === 3) {
+          html = `
+            <div class="fade-in">
+              <div class="section-title">
+                <div class="section-icon">✨</div>
+                <h2>Identidade da Marca</h2>
+                <p>Personalidade e valores</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tom de Voz</label>
+                <select class="form-select" id="tomVoz">
+                  <option value="">Selecione</option>
+                  <option value="Formal" ${data.tomVoz === 'Formal' ? 'selected' : ''}>Formal</option>
+                  <option value="Casual" ${data.tomVoz === 'Casual' ? 'selected' : ''}>Casual</option>
+                  <option value="Inspirador" ${data.tomVoz === 'Inspirador' ? 'selected' : ''}>Inspirador</option>
+                  <option value="Educativo" ${data.tomVoz === 'Educativo' ? 'selected' : ''}>Educativo</option>
+                  <option value="Sofisticado" ${data.tomVoz === 'Sofisticado' ? 'selected' : ''}>Sofisticado</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Valores da Marca</label>
+                <textarea class="form-textarea" id="valores" placeholder="Os valores que guiam a empresa...">${data.valores}</textarea>
+              </div>
+            </div>
+          `;
+        } else if (step === 4) {
+          html = `
+            <div class="fade-in">
+              <div class="section-title">
+                <div class="section-icon">🎯</div>
+                <h2>Público e Objetivos</h2>
+                <p>Para quem e para quê</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Público Ideal</label>
+                <textarea class="form-textarea" id="publicoIdeal" placeholder="Descreva seu cliente ideal...">${data.publicoIdeal}</textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Dores do Público</label>
+                  <textarea class="form-textarea" id="doresPublico" placeholder="Problemas que resolve...">${data.doresPublico}</textarea>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Desejos do Público</label>
+                  <textarea class="form-textarea" id="desejosPublico" placeholder="O que seu público deseja...">${data.desejosPublico}</textarea>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Objetivo de Marketing</label>
+                <textarea class="form-textarea" id="objetivoMarketing" placeholder="O que espera alcançar...">${data.objetivoMarketing}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Referências Visuais</label>
+                <textarea class="form-textarea" id="referenciaVisual" placeholder="Marcas ou vídeos que inspira...">${data.referenciaVisual}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">O que espera do resultado final?</label>
+                <textarea class="form-textarea" id="expectativaBranding" placeholder="Como imagina o conteúdo final...">${data.expectativaBranding}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mais alguma informação?</label>
+                <textarea class="form-textarea" id="informacoesAdicionais" placeholder="Outros detalhes...">${data.informacoesAdicionais}</textarea>
+              </div>
+            </div>
+          `;
+        }
+      } else if (tipoProjeto === 'comercial') {
+        if (step === 2) {
+          html = `
+            <div class="fade-in">
+              <div class="section-title">
+                <div class="section-icon">📺</div>
+                <h2>Sobre o Comercial</h2>
+                <p>Informações do vídeo publicitário</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Produto/Serviço</label>
+                <textarea class="form-textarea" id="produtoServico" placeholder="O que será divulgado...">${data.produtoServico}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Objetivo do Comercial</label>
+                <textarea class="form-textarea" id="objetivoComercial" placeholder="Vendas, reconhecimento, lançamento...">${data.objetivoComercial}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Público-Alvo</label>
+                <textarea class="form-textarea" id="publicoAlvoComercial" placeholder="Quem é o público...">${data.publicoAlvoComercial}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mensagem Principal</label>
+                <textarea class="form-textarea" id="mensagemPrincipal" placeholder="Qual mensagem deve ser passada...">${data.mensagemPrincipal}</textarea>
+              </div>
+            </div>
+          `;
+          totalSteps = 3;
+        } else if (step === 3) {
+          html = `
+            <div class="fade-in">
+              <div class="section-title">
+                <div class="section-icon">✨</div>
+                <h2>Detalhes Finais</h2>
+                <p>Informações complementares</p>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Prazo Desejado</label>
+                  <input type="text" class="form-input" id="prazoComercial" placeholder="Ex: 30 dias" value="${data.prazoComercial}">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Orçamento Estimado</label>
+                  <input type="text" class="form-input" id="orcamento" placeholder="Faixa de valor" value="${data.orcamento}">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Referências Visuais</label>
+                <textarea class="form-textarea" id="referenciaComercial" placeholder="Comerciais que gostou...">${data.referenciaComercial}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">O que espera do resultado final?</label>
+                <textarea class="form-textarea" id="expectativaComercial" placeholder="Como imagina o comercial final...">${data.expectativaComercial}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mais alguma informação?</label>
+                <textarea class="form-textarea" id="informacoesAdicionais" placeholder="Outros detalhes...">${data.informacoesAdicionais}</textarea>
+              </div>
+            </div>
+          `;
+        }
+      } else if (tipoProjeto === 'pessoal') {
+        if (step === 2) {
+          html = `
+            <div class="fade-in">
+              <div class="section-title">
+                <div class="section-icon">📷</div>
+                <h2>Sobre o Projeto Pessoal</h2>
+                <p>Informações do ensaio/retrato</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tipo de Trabalho</label>
+                <select class="form-select" id="tipoPessoal">
+                  <option value="">Selecione</option>
+                  <option value="Ensaio Profissional" ${data.tipoPessoal === 'Ensaio Profissional' ? 'selected' : ''}>Ensaio Profissional</option>
+                  <option value="Ensaio Pessoal" ${data.tipoPessoal === 'Ensaio Pessoal' ? 'selected' : ''}>Ensaio Pessoal</option>
+                  <option value="Lifestyle" ${data.tipoPessoal === 'Lifestyle' ? 'selected' : ''}>Lifestyle</option>
+                  <option value="Book" ${data.tipoPessoal === 'Book' ? 'selected' : ''}>Book</option>
+                  <option value="Headshot" ${data.tipoPessoal === 'Headshot' ? 'selected' : ''}>Headshot</option>
+                  <option value="Ensaio de Casal" ${data.tipoPessoal === 'Ensaio de Casal' ? 'selected' : ''}>Ensaio de Casal</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Motivo do Ensaio</label>
+                <textarea class="form-textarea" id="motivoPessoal" placeholder="Qual o motivo ou ocasião...">${data.motivoPessoal}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Estilo Desejado</label>
+                <textarea class="form-textarea" id="estiloPessoal" placeholder="Estilo de fotos que gosta...">${data.estiloPessoal}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Local Preferido</label>
+                <input type="text" class="form-input" id="localPessoal" placeholder="Studio, externa, ambos..." value="${data.localPessoal}">
+              </div>
+            </div>
+          `;
+          totalSteps = 3;
+        } else if (step === 3) {
+          html = `
+            <div class="fade-in">
+              <div class="section-title">
+                <div class="section-icon">✨</div>
+                <h2>Detalhes Finais</h2>
+                <p>Informações para um resultado perfeito</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Referências Visuais</label>
+                <textarea class="form-textarea" id="referenciaPessoal" placeholder="Fotos ou ensaios que inspiram...">${data.referenciaPessoal}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">O que espera do resultado final?</label>
+                <textarea class="form-textarea" id="expectativaPessoal" placeholder="Como imagina as fotos finais...">${data.expectativaPessoal}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Mais alguma informação?</label>
+                <textarea class="form-textarea" id="informacoesAdicionais" placeholder="Outros detalhes...">${data.informacoesAdicionais}</textarea>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      dynamicSteps.innerHTML = html;
+    }
+
+    function saveStepData() {
+      if (step === 0) {
+        data.nome = document.getElementById('nome')?.value || '';
+        data.email = document.getElementById('email')?.value || '';
+        data.telefone = document.getElementById('telefone')?.value || '';
+        data.instagram = document.getElementById('instagram')?.value || '';
+        data.comoConheceuOutro = document.getElementById('comoConheceuOutro')?.value || '';
+      }
+      
+      const fields = dynamicSteps.querySelectorAll('input, textarea, select');
+      fields.forEach(field => {
+        if (field.id && data.hasOwnProperty(field.id)) {
+          data[field.id] = field.value;
+        }
+      });
+    }
+
+    function formatMessage() {
+      let msg = `QUESTIONÁRIO UFA FILM\n`;
+      msg += `================================\n\n`;
+      msg += `📅 Data: ${new Date().toLocaleString('pt-BR')}\n\n`;
+      msg += `DADOS DE CONTATO\n`;
+      msg += `----------------\n`;
+      msg += `Nome: ${data.nome}\n`;
+      msg += `Email: ${data.email}\n`;
+      msg += `Telefone: ${data.telefone}\n`;
+      msg += `Instagram: ${data.instagram || 'Não informado'}\n`;
+      msg += `Como conheceu: ${data.comoConheceu === 'Outro' ? data.comoConheceuOutro : data.comoConheceu}\n\n`;
+      
+      msg += `TIPO DE PROJETO\n`;
+      msg += `----------------\n`;
+      msg += `Projeto: ${tipoProjeto}\n\n`;
+
+      if (tipoProjeto === 'casamento') {
+        msg += `CASAMENTO\n`;
+        msg += `Noivo: ${data.nomeNoivo}\n`;
+        msg += `Noiva: ${data.nomeNoiva}\n`;
+        msg += `Data: ${data.dataCasamento}\n`;
+        msg += `Local: ${data.localCasamento}\n`;
+        msg += `Como se conheceram: ${data.comoSeConheceram}\n`;
+        msg += `Tempo de namoro: ${data.tempoNamoro}\n`;
+        msg += `História de amor: ${data.historiaAmor}\n`;
+        msg += `Estilo: ${data.estiloCasamento}\n`;
+        msg += `Cores: ${data.coresCasamento}\n`;
+        msg += `Momento especial: ${data.momentoEspecial}\n`;
+        msg += `Música especial: ${data.musicaEspecial}\n`;
+        msg += `O que não pode faltar: ${data.oQueNaoPodeFaltar}\n`;
+        msg += `Referências: ${data.referenciaCasamento}\n`;
+        msg += `Expectativa: ${data.expectativaCasamento}\n`;
+      } else if (tipoProjeto === 'evento_social') {
+        msg += `EVENTO SOCIAL\n`;
+        msg += `Tipo: ${data.tipoEventoSocial}\n`;
+        msg += `Homenageado: ${data.nomeHomenageado}\n`;
+        msg += `Data: ${data.dataEvento}\n`;
+        msg += `Local: ${data.localEvento}\n`;
+        msg += `O que comemora: ${data.oQueComemora}\n`;
+        msg += `Estilo: ${data.estiloFesta}\n`;
+        msg += `Pessoas importantes: ${data.pessoasImportantes}\n`;
+        msg += `Momentos especiais: ${data.momentosEspeciais}\n`;
+        msg += `Música: ${data.musicaFesta}\n`;
+        msg += `Referências: ${data.referenciaEvento}\n`;
+        msg += `Expectativa: ${data.expectativaEvento}\n`;
+      } else if (tipoProjeto === 'evento_corporativo') {
+        msg += `EVENTO CORPORATIVO\n`;
+        msg += `Empresa: ${data.nomeEmpresa}\n`;
+        msg += `Tipo: ${data.tipoEventoCorporativo}\n`;
+        msg += `Data: ${data.dataEventoCorporativo}\n`;
+        msg += `Local: ${data.localEventoCorporativo}\n`;
+        msg += `Objetivo: ${data.objetivoEvento}\n`;
+        msg += `Público: ${data.publicoAlvoEvento}\n`;
+        msg += `Quantidade: ${data.quantidadePessoas}\n`;
+        msg += `Momentos importantes: ${data.momentosImportantes}\n`;
+        msg += `Referências: ${data.referenciaEventoCorporativo}\n`;
+        msg += `Expectativa: ${data.expectativaEventoCorporativo}\n`;
+      } else if (tipoProjeto === 'empresa') {
+        msg += `EMPRESA / MARCA\n`;
+        msg += `Empresa: ${data.nomeEmpresaBranding}\n`;
+        msg += `Segmento: ${data.segmento}\n`;
+        msg += `Tempo de atuação: ${data.tempoAtuacao}\n`;
+        msg += `Missão: ${data.missao}\n`;
+        msg += `Propósito: ${data.proposito}\n`;
+        msg += `Diferenciais: ${data.diferenciais}\n`;
+        msg += `Tom de voz: ${data.tomVoz}\n`;
+        msg += `Valores: ${data.valores}\n`;
+        msg += `Público ideal: ${data.publicoIdeal}\n`;
+        msg += `Dores do público: ${data.doresPublico}\n`;
+        msg += `Desejos do público: ${data.desejosPublico}\n`;
+        msg += `Objetivo: ${data.objetivoMarketing}\n`;
+        msg += `Referências: ${data.referenciaVisual}\n`;
+        msg += `Expectativa: ${data.expectativaBranding}\n`;
+      } else if (tipoProjeto === 'comercial') {
+        msg += `COMERCIAL / PUBLICIDADE\n`;
+        msg += `Produto/Serviço: ${data.produtoServico}\n`;
+        msg += `Objetivo: ${data.objetivoComercial}\n`;
+        msg += `Público: ${data.publicoAlvoComercial}\n`;
+        msg += `Mensagem: ${data.mensagemPrincipal}\n`;
+        msg += `Prazo: ${data.prazoComercial}\n`;
+        msg += `Orçamento: ${data.orcamento}\n`;
+        msg += `Referências: ${data.referenciaComercial}\n`;
+        msg += `Expectativa: ${data.expectativaComercial}\n`;
+      } else if (tipoProjeto === 'pessoal') {
+        msg += `PESSOAL / RETRATO\n`;
+        msg += `Tipo: ${data.tipoPessoal}\n`;
+        msg += `Motivo: ${data.motivoPessoal}\n`;
+        msg += `Estilo: ${data.estiloPessoal}\n`;
+        msg += `Local: ${data.localPessoal}\n`;
+        msg += `Referências: ${data.referenciaPessoal}\n`;
+        msg += `Expectativa: ${data.expectativaPessoal}\n`;
+      }
+
+      msg += `\nINFORMAÇÕES ADICIONAIS\n`;
+      msg += `${data.informacoesAdicionais || 'Nenhuma'}\n`;
+
+      return msg;
+    }
+
+    async function submitForm() {
+      btnNext.disabled = true;
+      btnNext.innerHTML = '<span class="loading-spinner"></span> Enviando...';
+
+      const message = formatMessage();
+
+      try {
+        const formData = new FormData();
+        formData.append('name', data.nome);
+        formData.append('email', data.email);
+        formData.append('subject', `🎬 Questionário UFA FILM - ${data.nome}`);
+        formData.append('message', message);
+
+        const response = await fetch('https://formsubmit.co/ajax/eclatnoble1@gmail.com', {
+          method: 'POST',
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (result.success || response.ok) {
+          showSuccess();
+        } else {
+          alert('Erro ao enviar. Por favor, tente novamente ou entre em contato pelo WhatsApp (62) 98433-2509');
+          btnNext.disabled = false;
+          btnNext.innerHTML = 'Enviar ✓';
+        }
+      } catch (error) {
+        console.error('Erro:', error);
+        alert('Erro ao enviar. Por favor, tente novamente ou entre em contato pelo WhatsApp (62) 98433-2509');
+        btnNext.disabled = false;
+        btnNext.innerHTML = 'Enviar ✓';
+      }
+    }
+
+    function showSuccess() {
+      document.getElementById('step0').classList.add('hidden');
+      document.getElementById('step1').classList.add('hidden');
+      dynamicSteps.classList.add('hidden');
+      document.getElementById('buttonsArea').classList.add('hidden');
+      successScreen.classList.remove('hidden');
+      document.getElementById('successNome').textContent = data.nome;
+    }
+
+    btnBack.addEventListener('click', () => {
+      if (step > 0) {
+        saveStepData();
+        step--;
+        showStep();
+      }
+    });
+
+    btnNext.addEventListener('click', () => {
+      if (step === 0) {
+        data.nome = document.getElementById('nome')?.value || '';
+        data.email = document.getElementById('email')?.value || '';
+        data.telefone = document.getElementById('telefone')?.value || '';
+        data.instagram = document.getElementById('instagram')?.value || '';
+        
+        const radio = document.querySelector('input[name="comoConheceu"]:checked');
+        data.comoConheceu = radio ? radio.value : '';
+        data.comoConheceuOutro = document.getElementById('comoConheceuOutro')?.value || '';
+        
+        if (!validateStep()) {
+          alert('Por favor, preencha todos os campos obrigatórios.');
+          return;
+        }
+      }
+      
+      if (step === 1 && !data.tipoProjeto) {
+        alert('Por favor, selecione um tipo de projeto.');
+        return;
+      }
+      
+      if (step >= 2) {
+        saveStepData();
+      }
+      
+      if (step >= totalSteps) {
+        submitForm();
+        return;
+      }
+      
+      step++;
+      showStep();
+    });
+
+    document.querySelectorAll('input[name="comoConheceu"]').forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        const outroInput = document.getElementById('comoConheceuOutro');
+        if (e.target.value === 'Outro') {
+          outroInput.classList.remove('hidden');
+        } else {
+          outroInput.classList.add('hidden');
+        }
+      });
+    });
+
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.project-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        tipoProjeto = card.dataset.type;
+        data.tipoProjeto = tipoProjeto;
+      });
+    });
+
+    showStep();
+  </script>
+</body>
+</html>
