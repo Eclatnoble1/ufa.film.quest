@@ -6,510 +6,85 @@
   <title>UFA FILM - Questionário</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #050505;
-      color: #ffffff;
-      min-height: 100vh;
-    }
-
-    .header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      background: rgba(10, 10, 10, 0.95);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 16px 20px;
-    }
-
-    .header-content {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #D4AF37, #00f3ff);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-    }
-
-    .header-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      background: linear-gradient(90deg, #fff, #D4AF37);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .header-subtitle {
-      font-size: 10px;
-      letter-spacing: 0.3em;
-      color: #00f3ff;
-      text-transform: uppercase;
-    }
-
-    .main {
-      padding: 100px 20px 40px;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .progress-container {
-      margin-bottom: 30px;
-    }
-
-    .progress-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .progress-step {
-      font-size: 14px;
-      color: #00f3ff;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .progress-percent {
-      font-size: 14px;
-      color: #666;
-    }
-
-    .progress-bar {
-      height: 8px;
-      background: #1a1a1a;
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #D4AF37, #00f3ff);
-      border-radius: 4px;
-      transition: width 0.3s ease;
-    }
-
-    .form-card {
-      background: #0a0a0a;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 30px;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .section-icon {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 15px;
-      font-size: 40px;
-    }
-
-    .section-title h2 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 24px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .section-title p {
-      color: #a0a0a0;
-      font-size: 15px;
-    }
-
-    .form-group {
-      margin-bottom: 20px;
-    }
-
-    .form-label {
-      display: block;
-      color: #a0a0a0;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 8px;
-    }
-
-    .form-label .required {
-      color: #D4AF37;
-    }
-
-    .form-input {
-      width: 100%;
-      height: 48px;
-      padding: 0 16px;
-      background: #050505;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      color: #fff;
-      font-size: 15px;
-      font-family: 'Inter', sans-serif;
-      transition: border-color 0.2s;
-    }
-
-    .form-input:focus {
-      outline: none;
-      border-color: #00f3ff;
-    }
-
-    .form-input::placeholder {
-      color: #666;
-    }
-
-    .form-textarea {
-      width: 100%;
-      min-height: 100px;
-      padding: 14px 16px;
-      background: #050505;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      color: #fff;
-      font-size: 15px;
-      font-family: 'Inter', sans-serif;
-      resize: vertical;
-      transition: border-color 0.2s;
-    }
-
-    .form-textarea:focus {
-      outline: none;
-      border-color: #00f3ff;
-    }
-
-    .form-textarea::placeholder {
-      color: #666;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-    }
-
-    @media (max-width: 600px) {
-      .form-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .option-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px;
-      background: #050505;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      cursor: pointer;
-      transition: border-color 0.2s;
-    }
-
-    .option-item:hover {
-      border-color: rgba(0, 243, 255, 0.5);
-    }
-
-    .option-item input[type="radio"] {
-      width: 18px;
-      height: 18px;
-      accent-color: #D4AF37;
-      cursor: pointer;
-    }
-
-    .option-item label {
-      color: #a0a0a0;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .project-types {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 15px;
-    }
-
-    @media (max-width: 500px) {
-      .project-types {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .project-card {
-      padding: 20px;
-      background: #050505;
-      border: 2px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.3s;
-    }
-
-    .project-card:hover {
-      border-color: rgba(0, 243, 255, 0.5);
-    }
-
-    .project-card.selected {
-      border-color: #D4AF37;
-      background: rgba(212, 175, 55, 0.1);
-    }
-
-    .project-card-header {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .project-card-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-      background: #1a1a1a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      color: #a0a0a0;
-    }
-
-    .project-card.selected .project-card-icon {
-      background: #D4AF37;
-      color: #000;
-    }
-
-    .project-card-title {
-      font-weight: 600;
-      color: #fff;
-      margin-bottom: 3px;
-    }
-
-    .project-card.selected .project-card-title {
-      color: #D4AF37;
-    }
-
-    .project-card-desc {
-      font-size: 13px;
-      color: #a0a0a0;
-    }
-
-    .form-select {
-      width: 100%;
-      height: 48px;
-      padding: 0 16px;
-      background: #050505;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      color: #fff;
-      font-size: 15px;
-      font-family: 'Inter', sans-serif;
-      cursor: pointer;
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3E%3Cpolyline points='6,9 12,15 18,9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 12px center;
-      background-size: 18px;
-    }
-
-    .form-select:focus {
-      outline: none;
-      border-color: #00f3ff;
-    }
-
-    .form-select option {
-      background: #0a0a0a;
-      color: #fff;
-    }
-
-    .buttons {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 30px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .btn {
-      height: 48px;
-      padding: 0 24px;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 600;
-      font-family: 'Inter', sans-serif;
-      cursor: pointer;
-      transition: all 0.3s;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-    }
-
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: #D4AF37;
-    }
-
-    .btn-outline:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: linear-gradient(90deg, #D4AF37, #00f3ff);
-      border: none;
-      color: #000;
-    }
-
-    .btn-primary:hover {
-      opacity: 0.9;
-      transform: scale(1.02);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .success-screen {
-      text-align: center;
-      padding: 40px 20px;
-    }
-
-    .success-icon {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      border: 2px solid #D4AF37;
-      background: rgba(212, 175, 55, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 30px;
-      font-size: 48px;
-    }
-
-    .success-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 28px;
-      font-weight: 700;
-      margin-bottom: 15px;
-      background: linear-gradient(90deg, #fff, #D4AF37);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .success-text {
-      color: #a0a0a0;
-      font-size: 17px;
-      margin-bottom: 30px;
-    }
-
-    .success-text span {
-      color: #D4AF37;
-      font-weight: 600;
-    }
-
-    .success-card {
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 25px;
-      background: #0a0a0a;
-      max-width: 350px;
-      margin: 0 auto;
-    }
-
-    .success-card-title {
-      color: #00f3ff;
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .success-card-subtitle {
-      color: #a0a0a0;
-      font-size: 14px;
-      margin-bottom: 15px;
-    }
-
-    .success-card-contact {
-      color: #a0a0a0;
-      font-size: 14px;
-    }
-
-    .success-card-contact p {
-      margin: 5px 0;
-    }
-
-    .footer {
-      text-align: center;
-      margin-top: 30px;
-      color: #666;
-      font-size: 14px;
-    }
-
-    .footer p {
-      margin: 5px 0;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .fade-in {
-      animation: fadeIn 0.3s ease;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .loading-spinner {
-      display: inline-block;
-      width: 20px;
-      height: 20px;
-      border: 2px solid #000;
-      border-radius: 50%;
-      border-top-color: transparent;
-      animation: spin 1s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background-color: #050505; color: #ffffff; min-height: 100vh; }
+    .header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding: 16px 20px; }
+    .header-content { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+    .logo { width: 40px; height: 40px; border-radius: 8px; background: linear-gradient(135deg, #D4AF37, #00f3ff); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .header-title { font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 700; background: linear-gradient(90deg, #fff, #D4AF37); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .header-subtitle { font-size: 10px; letter-spacing: 0.3em; color: #00f3ff; text-transform: uppercase; }
+    .main { padding: 100px 20px 40px; max-width: 800px; margin: 0 auto; }
+    .progress-container { margin-bottom: 30px; }
+    .progress-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .progress-step { font-size: 14px; color: #00f3ff; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+    .progress-percent { font-size: 14px; color: #666; }
+    .progress-bar { height: 8px; background: #1a1a1a; border-radius: 4px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #D4AF37, #00f3ff); border-radius: 4px; transition: width 0.3s ease; }
+    .form-card { background: #0a0a0a; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 30px; }
+    .section-title { text-align: center; margin-bottom: 30px; }
+    .section-icon { width: 48px; height: 48px; margin: 0 auto 15px; font-size: 40px; }
+    .section-title h2 { font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+    .section-title p { color: #a0a0a0; font-size: 15px; }
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; color: #a0a0a0; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .form-label .required { color: #D4AF37; }
+    .form-input { width: 100%; height: 48px; padding: 0 16px; background: #050505; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; color: #fff; font-size: 15px; font-family: 'Inter', sans-serif; transition: border-color 0.2s; }
+    .form-input:focus { outline: none; border-color: #00f3ff; }
+    .form-input::placeholder { color: #666; }
+    .form-textarea { width: 100%; min-height: 100px; padding: 14px 16px; background: #050505; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; color: #fff; font-size: 15px; font-family: 'Inter', sans-serif; resize: vertical; transition: border-color 0.2s; }
+    .form-textarea:focus { outline: none; border-color: #00f3ff; }
+    .form-textarea::placeholder { color: #666; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .option-item { display: flex; align-items: center; gap: 10px; padding: 12px; background: #050505; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; cursor: pointer; transition: border-color 0.2s; }
+    .option-item:hover { border-color: rgba(0, 243, 255, 0.5); }
+    .option-item input[type="radio"] { width: 18px; height: 18px; accent-color: #D4AF37; cursor: pointer; }
+    .option-item label { color: #a0a0a0; font-size: 14px; cursor: pointer; }
+    .project-types { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    @media (max-width: 500px) { .project-types { grid-template-columns: 1fr; } }
+    .project-card { padding: 20px; background: #050505; border: 2px solid rgba(255, 255, 255, 0.08); border-radius: 12px; cursor: pointer; transition: all 0.3s; }
+    .project-card:hover { border-color: rgba(0, 243, 255, 0.5); }
+    .project-card.selected { border-color: #D4AF37; background: rgba(212, 175, 55, 0.1); }
+    .project-card-header { display: flex; align-items: center; gap: 15px; }
+    .project-card-icon { width: 48px; height: 48px; border-radius: 10px; background: #1a1a1a; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #a0a0a0; }
+    .project-card.selected .project-card-icon { background: #D4AF37; color: #000; }
+    .project-card-title { font-weight: 600; color: #fff; margin-bottom: 3px; }
+    .project-card.selected .project-card-title { color: #D4AF37; }
+    .project-card-desc { font-size: 13px; color: #a0a0a0; }
+    .form-select { width: 100%; height: 48px; padding: 0 16px; background: #050505; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; color: #fff; font-size: 15px; font-family: 'Inter', sans-serif; cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3E%3Cpolyline points='6,9 12,15 18,9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; }
+    .form-select:focus { outline: none; border-color: #00f3ff; }
+    .form-select option { background: #0a0a0a; color: #fff; }
+    .buttons { display: flex; justify-content: space-between; margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .btn { height: 48px; padding: 0 24px; border-radius: 10px; font-size: 15px; font-weight: 600; font-family: 'Inter', sans-serif; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 8px; }
+    .btn-outline { background: transparent; border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.1); border-color: #D4AF37; }
+    .btn-outline:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(90deg, #D4AF37, #00f3ff); border: none; color: #000; }
+    .btn-primary:hover { opacity: 0.9; transform: scale(1.02); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .success-screen { text-align: center; padding: 40px 20px; }
+    .success-icon { width: 96px; height: 96px; border-radius: 50%; border: 2px solid #D4AF37; background: rgba(212, 175, 55, 0.1); display: flex; align-items: center; justify-content: center; margin: 0 auto 30px; font-size: 48px; }
+    .success-title { font-family: 'Orbitron', sans-serif; font-size: 28px; font-weight: 700; margin-bottom: 15px; background: linear-gradient(90deg, #fff, #D4AF37); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .success-text { color: #a0a0a0; font-size: 17px; margin-bottom: 30px; }
+    .success-text span { color: #D4AF37; font-weight: 600; }
+    .success-card { border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 25px; background: #0a0a0a; max-width: 350px; margin: 0 auto; }
+    .success-card-title { color: #00f3ff; font-family: 'Orbitron', sans-serif; font-weight: 600; margin-bottom: 8px; }
+    .success-card-subtitle { color: #a0a0a0; font-size: 14px; margin-bottom: 15px; }
+    .success-card-contact { color: #a0a0a0; font-size: 14px; }
+    .success-card-contact p { margin: 5px 0; }
+    .footer { text-align: center; margin-top: 30px; color: #666; font-size: 14px; }
+    .footer p { margin: 5px 0; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.3s ease; }
+    .hidden { display: none !important; }
+    .loading-spinner { display: inline-block; width: 20px; height: 20px; border: 2px solid #000; border-radius: 50%; border-top-color: transparent; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .error-msg { color: #ff6b6b; font-size: 13px; margin-top: 6px; display: none; }
+    .error-msg.visible { display: block; }
+    .form-input.error, .form-textarea.error, .form-select.error { border-color: #ff6b6b; }
+    .toast { position: fixed; top: 90px; left: 50%; transform: translateX(-50%); background: #ff6b6b; color: #fff; padding: 14px 24px; border-radius: 10px; z-index: 100; font-size: 14px; font-weight: 500; box-shadow: 0 4px 20px rgba(0,0,0,0.5); animation: slideDown 0.3s ease; }
+    @keyframes slideDown { from { opacity: 0; transform: translate(-50%, -20px); } to { opacity: 1; transform: translate(-50%, 0); } }
   </style>
 </head>
 <body>
@@ -543,17 +118,20 @@
 
         <div class="form-group">
           <label class="form-label">Nome Completo <span class="required">*</span></label>
-          <input type="text" class="form-input" id="nome" placeholder="Seu nome">
+          <input type="text" class="form-input" id="nome" placeholder="Seu nome" required>
+          <div class="error-msg" id="err-nome">Por favor, informe seu nome completo.</div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
             <label class="form-label">E-mail <span class="required">*</span></label>
-            <input type="email" class="form-input" id="email" placeholder="seu@email.com">
+            <input type="email" class="form-input" id="email" placeholder="seu@email.com" required>
+            <div class="error-msg" id="err-email">E-mail inválido.</div>
           </div>
           <div class="form-group">
             <label class="form-label">WhatsApp <span class="required">*</span></label>
-            <input type="tel" class="form-input" id="telefone" placeholder="(00) 00000-0000">
+            <input type="tel" class="form-input" id="telefone" placeholder="(00) 00000-0000" required>
+            <div class="error-msg" id="err-telefone">Telefone inválido.</div>
           </div>
         </div>
 
@@ -565,32 +143,15 @@
         <div class="form-group">
           <label class="form-label">Como conheceu a UFA FILM? <span class="required">*</span></label>
           <div class="options-grid" id="comoConheceu">
-            <div class="option-item">
-              <input type="radio" name="comoConheceu" value="Instagram" id="ch1">
-              <label for="ch1">Instagram</label>
-            </div>
-            <div class="option-item">
-              <input type="radio" name="comoConheceu" value="Google" id="ch2">
-              <label for="ch2">Google</label>
-            </div>
-            <div class="option-item">
-              <input type="radio" name="comoConheceu" value="Indicação" id="ch3">
-              <label for="ch3">Indicação</label>
-            </div>
-            <div class="option-item">
-              <input type="radio" name="comoConheceu" value="Evento" id="ch4">
-              <label for="ch4">Evento</label>
-            </div>
-            <div class="option-item">
-              <input type="radio" name="comoConheceu" value="Já era cliente" id="ch5">
-              <label for="ch5">Já era cliente</label>
-            </div>
-            <div class="option-item">
-              <input type="radio" name="comoConheceu" value="Outro" id="ch6">
-              <label for="ch6">Outro</label>
-            </div>
+            <div class="option-item"><input type="radio" name="comoConheceu" value="Instagram" id="ch1"><label for="ch1">Instagram</label></div>
+            <div class="option-item"><input type="radio" name="comoConheceu" value="Google" id="ch2"><label for="ch2">Google</label></div>
+            <div class="option-item"><input type="radio" name="comoConheceu" value="Indicação" id="ch3"><label for="ch3">Indicação</label></div>
+            <div class="option-item"><input type="radio" name="comoConheceu" value="Evento" id="ch4"><label for="ch4">Evento</label></div>
+            <div class="option-item"><input type="radio" name="comoConheceu" value="Já era cliente" id="ch5"><label for="ch5">Já era cliente</label></div>
+            <div class="option-item"><input type="radio" name="comoConheceu" value="Outro" id="ch6"><label for="ch6">Outro</label></div>
           </div>
           <input type="text" class="form-input hidden" id="comoConheceuOutro" placeholder="Especifique" style="margin-top: 10px;">
+          <div class="error-msg" id="err-comoConheceu">Selecione uma opção.</div>
         </div>
       </div>
 
@@ -602,60 +163,25 @@
 
         <div class="project-types" id="projectTypes">
           <div class="project-card" data-type="casamento">
-            <div class="project-card-header">
-              <div class="project-card-icon">💒</div>
-              <div>
-                <div class="project-card-title">Casamento</div>
-                <div class="project-card-desc">Registro do seu dia especial</div>
-              </div>
-            </div>
+            <div class="project-card-header"><div class="project-card-icon">💒</div><div><div class="project-card-title">Casamento</div><div class="project-card-desc">Registro do seu dia especial</div></div></div>
           </div>
           <div class="project-card" data-type="evento_social">
-            <div class="project-card-header">
-              <div class="project-card-icon">🎉</div>
-              <div>
-                <div class="project-card-title">Evento Social</div>
-                <div class="project-card-desc">Aniversário, formatura, festa</div>
-              </div>
-            </div>
+            <div class="project-card-header"><div class="project-card-icon">🎉</div><div><div class="project-card-title">Evento Social</div><div class="project-card-desc">Aniversário, formatura, festa</div></div></div>
           </div>
           <div class="project-card" data-type="evento_corporativo">
-            <div class="project-card-header">
-              <div class="project-card-icon">🏢</div>
-              <div>
-                <div class="project-card-title">Evento Corporativo</div>
-                <div class="project-card-desc">Conferência, lançamento</div>
-              </div>
-            </div>
+            <div class="project-card-header"><div class="project-card-icon">🏢</div><div><div class="project-card-title">Evento Corporativo</div><div class="project-card-desc">Conferência, lançamento</div></div></div>
           </div>
           <div class="project-card" data-type="empresa">
-            <div class="project-card-header">
-              <div class="project-card-icon">💼</div>
-              <div>
-                <div class="project-card-title">Empresa / Marca</div>
-                <div class="project-card-desc">Branding, institucional</div>
-              </div>
-            </div>
+            <div class="project-card-header"><div class="project-card-icon">💼</div><div><div class="project-card-title">Empresa / Marca</div><div class="project-card-desc">Branding, institucional</div></div></div>
           </div>
           <div class="project-card" data-type="comercial">
-            <div class="project-card-header">
-              <div class="project-card-icon">📺</div>
-              <div>
-                <div class="project-card-title">Comercial / Publicidade</div>
-                <div class="project-card-desc">Vídeo publicitário</div>
-              </div>
-            </div>
+            <div class="project-card-header"><div class="project-card-icon">📺</div><div><div class="project-card-title">Comercial / Publicidade</div><div class="project-card-desc">Vídeo publicitário</div></div></div>
           </div>
           <div class="project-card" data-type="pessoal">
-            <div class="project-card-header">
-              <div class="project-card-icon">📷</div>
-              <div>
-                <div class="project-card-title">Pessoal / Retrato</div>
-                <div class="project-card-desc">Ensaio, lifestyle</div>
-              </div>
-            </div>
+            <div class="project-card-header"><div class="project-card-icon">📷</div><div><div class="project-card-title">Pessoal / Retrato</div><div class="project-card-desc">Ensaio, lifestyle</div></div></div>
           </div>
         </div>
+        <div class="error-msg" id="err-tipoProjeto">Selecione um tipo de projeto.</div>
       </div>
 
       <div id="dynamicSteps"></div>
@@ -688,83 +214,31 @@
     </div>
   </main>
 
+  <!-- Campo Honeypot (invisível para usuários, pega bots) -->
+  <input type="text" id="honeypot" name="_honey" style="display:none !important" tabindex="-1" autocomplete="off">
+
   <script>
     let step = 0;
     let tipoProjeto = '';
     let totalSteps = 2;
 
     const data = {
-      nome: '',
-      email: '',
-      telefone: '',
-      instagram: '',
-      comoConheceu: '',
-      comoConheceuOutro: '',
-      tipoProjeto: '',
-      nomeNoivo: '',
-      nomeNoiva: '',
-      dataCasamento: '',
-      localCasamento: '',
-      comoSeConheceram: '',
-      tempoNamoro: '',
-      historiaAmor: '',
-      estiloCasamento: '',
-      coresCasamento: '',
-      momentoEspecial: '',
-      musicaEspecial: '',
-      oQueNaoPodeFaltar: '',
-      referenciaCasamento: '',
-      expectativaCasamento: '',
-      tipoEventoSocial: '',
-      nomeHomenageado: '',
-      dataEvento: '',
-      localEvento: '',
-      oQueComemora: '',
-      estiloFesta: '',
-      pessoasImportantes: '',
-      momentosEspeciais: '',
-      musicaFesta: '',
-      referenciaEvento: '',
-      expectativaEvento: '',
-      nomeEmpresa: '',
-      tipoEventoCorporativo: '',
-      dataEventoCorporativo: '',
-      localEventoCorporativo: '',
-      objetivoEvento: '',
-      publicoAlvoEvento: '',
-      quantidadePessoas: '',
-      momentosImportantes: '',
-      referenciaEventoCorporativo: '',
-      expectativaEventoCorporativo: '',
-      nomeEmpresaBranding: '',
-      segmento: '',
-      tempoAtuacao: '',
-      missao: '',
-      proposito: '',
-      diferenciais: '',
-      tomVoz: '',
-      valores: '',
-      publicoIdeal: '',
-      doresPublico: '',
-      desejosPublico: '',
-      objetivoMarketing: '',
-      referenciaVisual: '',
-      expectativaBranding: '',
-      produtoServico: '',
-      objetivoComercial: '',
-      publicoAlvoComercial: '',
-      mensagemPrincipal: '',
-      prazoComercial: '',
-      orcamento: '',
-      referenciaComercial: '',
-      expectativaComercial: '',
-      tipoPessoal: '',
-      motivoPessoal: '',
-      estiloPessoal: '',
-      localPessoal: '',
-      referenciaPessoal: '',
-      expectativaPessoal: '',
-      informacoesAdicionais: ''
+      nome: '', email: '', telefone: '', instagram: '', comoConheceu: '', comoConheceuOutro: '', tipoProjeto: '',
+      nomeNoivo: '', nomeNoiva: '', dataCasamento: '', localCasamento: '', comoSeConheceram: '', tempoNamoro: '',
+      historiaAmor: '', estiloCasamento: '', coresCasamento: '', momentoEspecial: '', musicaEspecial: '',
+      oQueNaoPodeFaltar: '', referenciaCasamento: '', expectativaCasamento: '',
+      tipoEventoSocial: '', nomeHomenageado: '', dataEvento: '', localEvento: '', oQueComemora: '', estiloFesta: '',
+      pessoasImportantes: '', momentosEspeciais: '', musicaFesta: '', referenciaEvento: '', expectativaEvento: '',
+      nomeEmpresa: '', tipoEventoCorporativo: '', dataEventoCorporativo: '', localEventoCorporativo: '',
+      objetivoEvento: '', publicoAlvoEvento: '', quantidadePessoas: '', momentosImportantes: '',
+      referenciaEventoCorporativo: '', expectativaEventoCorporativo: '',
+      nomeEmpresaBranding: '', segmento: '', tempoAtuacao: '', missao: '', proposito: '', diferenciais: '',
+      tomVoz: '', valores: '', publicoIdeal: '', doresPublico: '', desejosPublico: '', objetivoMarketing: '',
+      referenciaVisual: '', expectativaBranding: '',
+      produtoServico: '', objetivoComercial: '', publicoAlvoComercial: '', mensagemPrincipal: '',
+      prazoComercial: '', orcamento: '', referenciaComercial: '', expectativaComercial: '',
+      tipoPessoal: '', motivoPessoal: '', estiloPessoal: '', localPessoal: '', referenciaPessoal: '',
+      expectativaPessoal: '', informacoesAdicionais: ''
     };
 
     const stepLabel = document.getElementById('stepLabel');
@@ -775,6 +249,28 @@
     const dynamicSteps = document.getElementById('dynamicSteps');
     const successScreen = document.getElementById('successScreen');
 
+    // Máscara de telefone
+    document.getElementById('telefone').addEventListener('input', function(e) {
+      let v = e.target.value.replace(/\D/g, '');
+      if (v.length > 11) v = v.slice(0, 11);
+      if (v.length > 10) v = v.replace(/(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+      else if (v.length > 6) v = v.replace(/(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+      else if (v.length > 2) v = v.replace(/(\d{2})(\d{0,5})/, '($1) $2');
+      else if (v.length > 0) v = v.replace(/(\d*)/, '($1');
+      e.target.value = v;
+    });
+
+    function showToast(message, type = 'error') {
+      const existing = document.querySelector('.toast');
+      if (existing) existing.remove();
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = message;
+      if (type === 'success') toast.style.background = '#00b894';
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    }
+
     function updateProgress() {
       const percent = Math.round(((step + 1) / (totalSteps + 1)) * 100);
       progressPercent.textContent = percent + '%';
@@ -783,12 +279,48 @@
       stepLabel.textContent = labels[Math.min(step, labels.length - 1)];
     }
 
-    function validateStep() {
-      if (step === 0) {
-        return data.nome && data.email && data.telefone && data.comoConheceu;
+    function clearErrors() {
+      document.querySelectorAll('.error-msg').forEach(el => el.classList.remove('visible'));
+      document.querySelectorAll('.form-input.error, .form-textarea.error, .form-select.error').forEach(el => el.classList.remove('error'));
+    }
+
+    function showError(fieldId, msg) {
+      const errEl = document.getElementById('err-' + fieldId);
+      const inputEl = document.getElementById(fieldId);
+      if (errEl) {
+        if (msg) errEl.textContent = msg;
+        errEl.classList.add('visible');
       }
-      if (step === 1) {
-        return data.tipoProjeto !== '';
+      if (inputEl) inputEl.classList.add('error');
+    }
+
+    function validateStep0() {
+      clearErrors();
+      let valid = true;
+
+      const nome = document.getElementById('nome').value.trim();
+      if (nome.length < 3) { showError('nome'); valid = false; }
+
+      const email = document.getElementById('email').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) { showError('email'); valid = false; }
+
+      const telefone = document.getElementById('telefone').value.replace(/\D/g, '');
+      if (telefone.length < 10) { showError('telefone'); valid = false; }
+
+      const radio = document.querySelector('input[name="comoConheceu"]:checked');
+      if (!radio) { showError('comoConheceu'); valid = false; }
+
+      if (!valid) showToast('Preencha corretamente os campos obrigatórios.');
+      return valid;
+    }
+
+    function validateStep1() {
+      clearErrors();
+      if (!data.tipoProjeto) {
+        showError('tipoProjeto');
+        showToast('Selecione um tipo de projeto.');
+        return false;
       }
       return true;
     }
@@ -798,13 +330,12 @@
       document.getElementById('step1').classList.toggle('hidden', step !== 1);
       dynamicSteps.innerHTML = '';
       
-      if (step >= 2) {
-        renderDynamicStep();
-      }
+      if (step >= 2) renderDynamicStep();
 
       btnBack.disabled = step === 0;
       btnNext.innerHTML = step >= totalSteps ? 'Enviar ✓' : 'Próximo →';
       updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function renderDynamicStep() {
@@ -863,11 +394,13 @@
 
     function saveStepData() {
       if (step === 0) {
-        data.nome = document.getElementById('nome')?.value || '';
-        data.email = document.getElementById('email')?.value || '';
-        data.telefone = document.getElementById('telefone')?.value || '';
-        data.instagram = document.getElementById('instagram')?.value || '';
-        data.comoConheceuOutro = document.getElementById('comoConheceuOutro')?.value || '';
+        data.nome = document.getElementById('nome')?.value.trim() || '';
+        data.email = document.getElementById('email')?.value.trim() || '';
+        data.telefone = document.getElementById('telefone')?.value.trim() || '';
+        data.instagram = document.getElementById('instagram')?.value.trim() || '';
+        const radio = document.querySelector('input[name="comoConheceu"]:checked');
+        data.comoConheceu = radio ? radio.value : '';
+        data.comoConheceuOutro = document.getElementById('comoConheceuOutro')?.value.trim() || '';
       }
       
       const fields = dynamicSteps.querySelectorAll('input, textarea, select');
@@ -886,7 +419,7 @@
       msg += `Email: ${data.email}\n`;
       msg += `Telefone: ${data.telefone}\n`;
       msg += `Instagram: ${data.instagram || 'Não informado'}\n`;
-      msg += `Como conheceu: ${data.comoConheceu === 'Outro' ? data.comoConheceuOutro : data.comoConheceu}\n\n`;
+      msg += `Como conheceu: ${data.comoConheceu === 'Outro' ? (data.comoConheceuOutro || 'Outro') : data.comoConheceu}\n\n`;
       msg += `TIPO DE PROJETO: ${tipoProjeto}\n\n`;
 
       if (tipoProjeto === 'casamento') {
@@ -908,41 +441,60 @@
     }
 
     async function submitForm() {
+      // Anti-spam honeypot check
+      if (document.getElementById('honeypot').value !== '') {
+        showSuccess(); // Finge que enviou (bot caiu na armadilha)
+        return;
+      }
+
       btnNext.disabled = true;
       btnNext.innerHTML = '<span class="loading-spinner"></span> Enviando...';
 
       const message = formatMessage();
 
       try {
-        // Usando Web3Forms - serviço gratuito e confiável
-        const formData = new FormData();
-        formData.append('access_key', 'e7c8f2a3-1b5d-4e8a-9c3f-6d2b4a5e1c7f');
-        formData.append('name', data.nome);
-        formData.append('email', data.email);
-        formData.append('subject', `🎬 Questionário UFA FILM - ${data.nome}`);
-        formData.append('message', message);
-        formData.append('to', 'eclatnoble1@gmail.com');
-
-        const response = await fetch('https://api.web3forms.com/submit', {
+        // FormSubmit.co via AJAX - serviço gratuito, confiável, sem API key exposta
+        const response = await fetch('https://formsubmit.co/ajax/eclatnoble1@gmail.com', {
           method: 'POST',
-          body: formData
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            name: data.nome,
+            email: data.email,
+            _subject: `🎬 Questionário UFA FILM - ${data.nome} (${tipoProjeto})`,
+            message: message,
+            _captcha: 'false',
+            _template: 'table',
+            _honey: ''
+          })
         });
 
+        if (!response.ok) throw new Error('Falha na resposta do servidor');
+        
         const result = await response.json();
 
-        if (result.success) {
+        if (result.success === 'true' || result.success === true) {
           showSuccess();
+          showToast('Questionário enviado com sucesso!', 'success');
         } else {
-          // Fallback: tentar via mailto
-          const mailtoLink = `mailto:eclatnoble1@gmail.com?subject=${encodeURIComponent('🎬 Questionário UFA FILM - ' + data.nome)}&body=${encodeURIComponent(message)}`;
-          window.location.href = mailtoLink;
-          showSuccess();
+          throw new Error(result.message || 'Falha no envio');
         }
       } catch (error) {
-        console.error('Erro:', error);
-        // Fallback: tentar via mailto
-        const mailtoLink = `mailto:eclatnoble1@gmail.com?subject=${encodeURIComponent('🎬 Questionário UFA FILM - ' + data.nome)}&body=${encodeURIComponent(message)}`;
-        window.location.href = mailtoLink;
+        console.error('Erro no envio:', error);
+        // Fallback: abrir cliente de e-mail nativo
+        const mailtoLink = `mailto:eclatnoble1@gmail.com?subject=${encodeURIComponent('🎬 Questionário UFA FILM - ' + data.nome + ' (' + tipoProjeto + ')')}&body=${encodeURIComponent(message)}`;
+        
+        // Mostra opção ao usuário
+        if (confirm('Houve uma instabilidade no envio automático.\n\nDeseja abrir seu e-mail para enviar manualmente?')) {
+          window.location.href = mailtoLink;
+        } else {
+          showToast('Erro ao enviar. Tente novamente em instantes.');
+          btnNext.disabled = false;
+          btnNext.innerHTML = 'Enviar ✓';
+          return;
+        }
         showSuccess();
       }
     }
@@ -953,37 +505,26 @@
       dynamicSteps.classList.add('hidden');
       document.getElementById('buttonsArea').classList.add('hidden');
       successScreen.classList.remove('hidden');
-      document.getElementById('successNome').textContent = data.nome;
+      document.getElementById('successNome').textContent = data.nome || 'Cliente';
     }
 
     btnBack.addEventListener('click', () => {
       if (step > 0) {
         saveStepData();
         step--;
+        clearErrors();
         showStep();
       }
     });
 
     btnNext.addEventListener('click', () => {
       if (step === 0) {
-        data.nome = document.getElementById('nome')?.value || '';
-        data.email = document.getElementById('email')?.value || '';
-        data.telefone = document.getElementById('telefone')?.value || '';
-        data.instagram = document.getElementById('instagram')?.value || '';
-        
-        const radio = document.querySelector('input[name="comoConheceu"]:checked');
-        data.comoConheceu = radio ? radio.value : '';
-        data.comoConheceuOutro = document.getElementById('comoConheceuOutro')?.value || '';
-        
-        if (!validateStep()) {
-          alert('Por favor, preencha todos os campos obrigatórios.');
-          return;
-        }
+        if (!validateStep0()) return;
+        saveStepData();
       }
       
-      if (step === 1 && !data.tipoProjeto) {
-        alert('Por favor, selecione um tipo de projeto.');
-        return;
+      if (step === 1) {
+        if (!validateStep1()) return;
       }
       
       if (step >= 2) {
@@ -1002,11 +543,9 @@
     document.querySelectorAll('input[name="comoConheceu"]').forEach(radio => {
       radio.addEventListener('change', (e) => {
         const outroInput = document.getElementById('comoConheceuOutro');
-        if (e.target.value === 'Outro') {
-          outroInput.classList.remove('hidden');
-        } else {
-          outroInput.classList.add('hidden');
-        }
+        if (e.target.value === 'Outro') outroInput.classList.remove('hidden');
+        else outroInput.classList.add('hidden');
+        clearErrors();
       });
     });
 
@@ -1016,6 +555,7 @@
         card.classList.add('selected');
         tipoProjeto = card.dataset.type;
         data.tipoProjeto = tipoProjeto;
+        clearErrors();
       });
     });
 
